@@ -2,7 +2,7 @@
 
 Installers for **IW VOX** (all-in-one vocal chain plug-in) and **IW FLAT** (headphone correction), by Infinity Wave Vox.
 
-Get them from **[iwvox.com/trial](https://iwvox.com/trial)**: the downloads there come from this page's releases.
+Get them from **[iwvox.com/trial](https://iwvox.com/trial)**: the downloads there come from the files in this repository.
 
 - Every download is the full product. It starts as a **7-day free trial** (internet needed while you try it); a license key from [iwvox.com](https://iwvox.com/#pricing) unlocks it for good.
 - Windows (VST3, CLAP) and macOS (VST3, CLAP, AU).
