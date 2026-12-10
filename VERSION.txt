@@ -1,4 +1,4 @@
-IW VOX 0.58.0 / IW FLAT 1.2.0
+IW VOX 0.59.0 / IW FLAT 1.2.0
 Windows installer: IW_VOX_Setup_Windows.exe
 macOS installer: IW_VOX_Setup_macOS.pkg
 Windows (copy by hand): IW_VOX_Windows.zip
