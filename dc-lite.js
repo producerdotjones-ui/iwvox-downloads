@@ -283,10 +283,97 @@ document.addEventListener('click', function (e) {
 
   // window capture runs before the site's other click handlers, so nothing else fires until the form is done
   window.addEventListener('click', function (e) {
-    if (!onTrialPage() || saved()) return;
+    if (!onTrialPage() || saved() || window.__iwIsPhone && window.__iwIsPhone()) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href*="api.iwvox.com/download/"]') : null;
     if (!a || a.__iwOk) return;
     e.preventDefault(); e.stopPropagation();
     open(a);
+  }, true);
+})();
+
+/* v38: phones and tablets can't run IW VOX, and most visitors arrive on one from a Facebook or
+   Instagram ad. On the trial page they get a "send the free trial to my computer" card: email +
+   first name go to Kit form 10322467, whose email ("Your IW VOX free trial link (open on your
+   computer)") has a button to iwvox.com/trial. Download buttons on a phone scroll to the card
+   instead of starting a download the phone can't use. Computers see no change. */
+(function () {
+  var ACTION = 'https://app.kit.com/forms/10322467/subscriptions';
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var KEY = 'iwvox_phone_sent';
+  function isPhone() {
+    var ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|FBAN|FBAV|Instagram/i.test(ua)) return true;
+    // iPadOS reports itself as a Mac; a Mac has no touch screen
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  window.__iwIsPhone = isPhone;
+  function sent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var INPUT = 'width:100%;min-height:48px;box-sizing:border-box;border-radius:12px;font:inherit;font-size:16px;padding:0 16px;border:1px solid #3a2e78;background:#0a081e;color:#e9e6ff;margin-top:6px';
+  var LABEL = 'display:block;margin-top:12px;font-size:14px;color:#b8b2e0';
+  function done(box, em) {
+    box.querySelector('.iw-ph-body').innerHTML =
+      '<p style="margin:12px 0 0;color:#2de2e6;font-weight:600">Sent! Check your email on your computer.</p>' +
+      '<p style="margin:8px 0 0;color:#d8d3f5">Look for <strong style="color:#e9e6ff">"Your IW VOX free trial link"</strong> from IW VOX' +
+      (em ? ' at <strong style="color:#e9e6ff">' + em.replace(/[<>&"]/g, '') + '</strong>' : '') +
+      ' and click <strong style="color:#e9e6ff">Get my free trial</strong>. Not there? Check spam or promotions.</p>';
+  }
+  function fill(box) {
+    if (!box || box.firstChild) return;
+    if (!isPhone()) { box.appendChild(document.createComment('computer')); return; }
+    box.setAttribute('style', 'margin-top:22px;background:linear-gradient(135deg,#1d1046,#130e2c);border:1px solid #ff3cac;border-radius:16px;padding:22px 24px;scroll-margin-top:90px');
+    box.innerHTML =
+      '<p style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:19px;color:#ff3cac">On your phone?</p>' +
+      '<div class="iw-ph-body">' +
+      '<p style="margin:10px 0 0;color:#d8d3f5">IW VOX runs on Windows and Mac computers. We\'ll email you the free-trial link so you can open it on your computer.</p>' +
+      '<form novalidate>' +
+      '<label for="iw-ph-email" style="' + LABEL + '">Email <span style="color:#ff3cac">*</span></label>' +
+      '<input id="iw-ph-email" type="email" autocomplete="email" required placeholder="you@example.com" style="' + INPUT + '">' +
+      '<label for="iw-ph-first" style="' + LABEL + '">First name <span style="color:#ff3cac">*</span></label>' +
+      '<input id="iw-ph-first" type="text" autocomplete="given-name" required style="' + INPUT + '">' +
+      '<p class="iw-ph-msg" role="status" aria-live="polite" style="margin:10px 0 0;font-size:14px;color:#ffb347;min-height:1em"></p>' +
+      '<button type="submit" style="width:100%;min-height:50px;margin-top:4px;border:0;border-radius:999px;background:#ff3cac;color:#0a081e;font:inherit;font-weight:700;font-size:16px;cursor:pointer">Send the trial to my computer</button>' +
+      '<p style="margin:10px 0 0;font-size:13px;color:#8d86b8">We\'ll email you the link, plus IW VOX news now and then. Unsubscribe anytime. <a href="/privacy" style="color:#2de2e6">Privacy</a></p>' +
+      '</form></div>';
+    var prev = sent();
+    if (prev) { done(box, prev); return; }
+    var form = box.querySelector('form'), email = box.querySelector('#iw-ph-email'), first = box.querySelector('#iw-ph-first'),
+        msg = box.querySelector('.iw-ph-msg'), btn = box.querySelector('button[type=submit]');
+    email.addEventListener('input', function () { msg.textContent = ''; });
+    first.addEventListener('input', function () { msg.textContent = ''; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = (email.value || '').trim(), fn = (first.value || '').trim().slice(0, 60);
+      if (!EMAIL_RE.test(em)) { msg.textContent = 'Please enter a full email address, like you@example.com.'; email.focus(); return; }
+      if (!fn) { msg.textContent = 'Please enter your first name.'; first.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var body = new URLSearchParams();
+      body.append('email_address', em);
+      body.append('first_name', fn);
+      var ok = function () {
+        save(em);
+        try { if (window.fbq) fbq('track', 'Lead', { content_name: 'IW VOX trial - send to computer', content_category: 'phone' }); } catch (err) {}
+        done(box, em);
+      };
+      var fail = function () {
+        btn.disabled = false; btn.textContent = 'Send the trial to my computer';
+        msg.textContent = "That didn't go through. Check your connection and try again, or email support@iwvox.com.";
+      };
+      // Kit accepts a plain form post from any site; no-cors keeps the browser from blocking it
+      fetch(ACTION, { method: 'POST', mode: 'no-cors', body: body }).then(ok, fail);
+    });
+  }
+  setInterval(function () { var b = document.querySelectorAll('[data-dc-mount="PhoneTrial"]'); for (var i = 0; i < b.length; i++) fill(b[i]); }, 300);
+
+  // on a phone, the trial page's download buttons point to the card (buyers' pages are not touched)
+  window.addEventListener('click', function (e) {
+    if (!isPhone() || !/^\/trial(\.html)?\/?$/.test(location.pathname)) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="api.iwvox.com/download/"]') : null;
+    if (!a) return;
+    var box = document.querySelector('[data-dc-mount="PhoneTrial"]');
+    if (!box || !box.querySelector('.iw-ph-body')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var em = box.querySelector('#iw-ph-email'); if (em) setTimeout(function () { em.focus({ preventScroll: true }); }, 400);
   }, true);
 })();
