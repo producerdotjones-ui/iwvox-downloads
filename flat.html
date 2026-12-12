@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IW FLAT: Headphone Correction Plugin for 645 Headphones | VST3, AU, CLAP</title>
+<link rel="canonical" href="https://iwvox.com/flat">
+<meta name="description" content="IW FLAT is a headphone correction plugin: pick your headphones from 645 measured models (Sennheiser, Beyerdynamic, AKG, Sony, Audio-Technica and more) and hear your mix flat. VST3, AU, CLAP for Windows and Mac.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="#0a081e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Infinity Wave Vox">
+<meta property="og:title" content="IW FLAT: hear your mix, not your headphones.">
+<meta property="og:description" content="An all-in-one vocal chain plugin: cleanup, EQ, compression, pitch correction, harmonies, delay and reverb in one window, with an assistant that hears your voice. Windows &amp; Mac.">
+<meta property="og:url" content="https://iwvox.com/flat">
+<meta property="og:image" content="https://iwvox.com/iwvox-share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IW FLAT: hear your mix, not your headphones.">
+<meta name="twitter:description" content="An all-in-one vocal chain plugin: cleanup, EQ, compression, pitch correction, harmonies, delay and reverb in one window, with an assistant that hears your voice. Windows &amp; Mac.">
+<meta name="twitter:image" content="https://iwvox.com/iwvox-share-1200x630.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a081e}
+a{color:#2de2e6}a:hover{color:#ff3cac}
+.ntrial{background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(255,225,77,.3)}.ntrial .tshort,.trialbtn .tshort{display:none}.trialbtn{background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;border-radius:999px;box-shadow:0 10px 30px rgba(255,225,77,.35)}.ctrial{margin-top:10px;display:block;text-align:center;background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:999px}.navbtns{display:flex;align-items:center;gap:10px}@media (min-width:761px){.topnav{column-gap:20px!important}}@media (min-width:761px) and (max-width:1399px){.topnav .nprice{display:none}}@media (max-width:760px){.navbtns{gap:8px}}@media (max-width:350px){.navbtns{gap:6px}}@media (max-width:760px){.ntrial{font-size:13px;padding:10px 12px}.ntrial .tlong,.trialbtn .tlong{display:none}.ntrial .tshort,.trialbtn .tshort{display:inline}.mbar a.mtrial{background:#ffe14d;padding:12px 14px}}@media (max-width:430px){.topnav>a:first-child>span{display:none}}@media (max-width:350px){.topnav{gap:6px!important;padding:10px 8px!important}.ntrial,.ncta{font-size:12px!important;padding:9px 8px!important}.mbar p{font-size:12px!important}}
+.follow{text-align:center;padding:30px 24px 4px}.follow .fhead{margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;color:#e9e6ff}.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}.fbtn{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px;white-space:nowrap}.fbtn.fig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af);box-shadow:0 8px 24px rgba(221,42,123,.3)}.fbtn.ffb{background:#1877f2;box-shadow:0 8px 24px rgba(24,119,242,.3)}.follow .fsub{margin:10px 0 0;font-size:13px;color:#8d86b8}@media (max-width:420px){.fbtn{flex:1 1 100%;text-align:center}}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hlink{color:#e9e6ff;text-decoration:none;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:760px){.hlink{display:none}}
+.burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:1px solid #3a2e78;background:#130e2c;color:#e9e6ff;font:600 24px Inter,sans-serif;cursor:pointer;padding:0}
+.mmenu{display:none}
+@media (max-width:760px){.burger{display:flex}.mmenu{display:flex;flex-direction:column;padding:6px 20px 18px;border-top:1px solid #241b52;background:rgba(10,8,30,.98)}}
+.mmenu a{display:block;padding:14px 4px;border-bottom:1px solid #1d1645;color:#e9e6ff;text-decoration:none;font-size:17px;text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.mmenu a:last-child{border-bottom:0}
+@media (max-width:760px){.topnav{justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;padding:10px 14px!important}.nprice{display:none}.ncta{font-size:13px!important;padding:10px 14px!important;white-space:nowrap}.burger{width:44px;height:44px;flex:0 0 auto}}
+
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"IW FLAT","url":"https://iwvox.com/flat","applicationCategory":"MultimediaApplication","applicationSubCategory":"Audio plug-in (VST3, AU, CLAP)","operatingSystem":"Windows, macOS",
+ "description":"Headphone correction plugin: pick your headphones from 645 measured models and IW FLAT removes their coloring so you hear your mix flat. Zero latency.",
+ "publisher":{"@type":"Organization","name":"Infinity Wave Vox","url":"https://iwvox.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a headphone correction plugin?","acceptedAnswer":{"@type":"Answer","text":"Every pair of headphones changes the sound: more bass here, a peak there, a dull top. A headphone correction plugin applies the opposite curve for your model, so what you hear is close to flat and your mixes translate to speakers, cars and earbuds."}},
+{"@type":"Question","name":"Which headphones does IW FLAT support?","acceptedAnswer":{"@type":"Answer","text":"645 models, including the Sony MDR-7506, Audio-Technica ATH-M50x, Beyerdynamic DT 770, Sennheiser HD600, AKG K371 and Apple AirPods. The corrections come from published measurements by Pragmatic Audio, oratory1990 and Rtings, through the AutoEq project."}},
+{"@type":"Question","name":"Where do I put IW FLAT?","acceptedAnswer":{"@type":"Answer","text":"Last on your master bus, after everything else. Turn it off before you export or bounce, because the correction is for your headphones, not for your listeners."}},
+{"@type":"Question","name":"Does IW FLAT add latency?","acceptedAnswer":{"@type":"Answer","text":"No. It works as a 1/6-octave equalizer with no added latency, so you can leave it on while you record."}},
+{"@type":"Question","name":"How do I get IW FLAT?","acceptedAnswer":{"@type":"Answer","text":"Through December 31, 2026 it comes in the IW VOX + IW FLAT bundle for $85.99 (just $10 more than IW VOX alone). From January 1, 2027 it is also sold on its own for $29.99."}}
+]}]}
+</script>
+<script src="/px.js"></script>
+</head>
+<body>
+<div id="dc-root">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: #0a081e; min-height: 100vh">
+<div style="position: sticky; top: 0; z-index: 5"><div data-dc-mount="Header">
+
+<header style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: rgba(10,8,30,.94); border-bottom: 1px solid #241b52">
+<nav class="topnav" aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 24px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #e9e6ff">
+<canvas aria-hidden="true" style="width: 52px; height: 28px; display: block" width="52" height="28"></canvas>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px">IW VOX</span>
+</a>
+<a class="hlink" href="index.html#features">Features</a>
+<a class="hlink" href="flat.html">IW FLAT</a>
+<a class="hlink" href="index.html#pricing">Pricing</a>
+<a class="hlink" href="guide.html">Guide</a>
+<a class="hlink" href="install.html">Install</a>
+<a class="hlink" href="support.html">Support</a>
+<span class="navbtns">
+<a class="ntrial" href="trial.html"><span class="tlong">7-Day Free Trial</span><span class="tshort">Free trial</span></a>
+<a class="ncta" href="index.html#pricing" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Get the bundle<span class="nprice"> · $85.99</span></a>
+</span>
+<button type="button" class="burger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+</nav>
+
+</header>
+</div></div>
+<main style="max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; line-height: 1.7; font-size: 17px; color: #d8d3f5">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7b5cff; letter-spacing: .12em">HEADPHONE CORRECTION PLUGIN</p>
+<h1 style="margin: 10px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(32px, 5.5vw, 56px); line-height: 1.05; color: #e9e6ff">IW FLAT: hear your mix, not your headphones</h1>
+<p style="margin: 18px 0 0; color: #b8b2e0">Every pair of headphones colors the sound: too much bass, a harsh peak, a dull top. Mix on that and your song sounds different everywhere else. Pick your headphones from <strong style="color: #e9e6ff">645 measured models</strong> and IW FLAT removes their coloring, so what you hear is close to what your listeners will.</p>
+<div style="margin-top: 28px"><img src="img/site_flat.webp" alt="IW FLAT correcting a pair of Sennheiser HD600 headphones: their measured curve, the correction and the flat result" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid #2a2160"></div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="index.html#pricing" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px">Get IW VOX + IW FLAT</a>
+<a href="index.html#iwflat" style="border: 1px solid #7b5cff; color: #b9a8ff; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 24px; border-radius: 999px">See it on the main page</a>
+</div>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">How it works</h2>
+<ol style="margin: 14px 0 0; padding-left: 22px">
+<li>Put IW FLAT <strong style="color: #e9e6ff">last on your master bus</strong>.</li>
+<li>Pick your headphones from the list.</li>
+<li>Mix. Turn IW FLAT off before you export, because the correction is for your headphones, not your listeners. A “Turn off before export” sign blinks on IW FLAT while the correction is on, so you don't forget.</li>
+</ol>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">What's inside</h2>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #7b5cff">645</p><p style="margin: 6px 0 0; color: #cfcaf2">headphone models, from studio classics to earbuds</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #2de2e6">0 ms</p><p style="margin: 6px 0 0; color: #cfcaf2">added latency, so you can leave it on while you record</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #ff3cac">60</p><p style="margin: 6px 0 0; color: #cfcaf2">correction bands in 1/6 octaves, 20 Hz to 20 kHz</p></div>
+</div>
+<ul style="margin: 18px 0 0; padding-left: 22px">
+<li><strong style="color: #e9e6ff">Amount</strong>: full correction, or blend it in if you're used to your headphones' sound.</li>
+<li><strong style="color: #e9e6ff">Tilt</strong>: make the result a little warmer or brighter to taste.</li>
+<li><strong style="color: #e9e6ff">Automatic headroom</strong>: turns the level down by exactly what the correction boosts, so it never clips.</li>
+<li><strong style="color: #e9e6ff">Formats</strong>: VST3, AU and CLAP on Windows and macOS. Pro Tools (AAX) coming soon. Works in FL Studio, Ableton Live, Logic Pro, Studio One, Cubase, Reaper, Bitwig and more.</li>
+</ul>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Popular headphones in the list</h2>
+<p style="margin: 12px 0 0">Sony MDR-7506 · Audio-Technica ATH-M50x · Beyerdynamic DT 770 · Sennheiser HD600 and HD 280 · AKG K371 · Shure SRH840 · Apple AirPods · Beats, plus Hifiman, Audeze, Focal, Meze, Stax, FiiO and more. 59 Sennheiser models alone.</p>
+<p style="margin: 12px 0 0; color: #8d86b8; font-size: 15px">Corrections come from published measurements by Pragmatic Audio, oratory1990 and Rtings, through the AutoEq project.</p>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Price</h2>
+<div style="margin-top: 14px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px">
+<p style="margin: 0; color: #cfcaf2"><strong style="color: #e9e6ff">Launch sale, through December 31, 2026:</strong> IW FLAT comes in the IW VOX + IW FLAT bundle for <strong style="color: #2de2e6">$85.99</strong>, just $10 more than IW VOX alone.</p>
+<p style="margin: 10px 0 0; color: #cfcaf2"><strong style="color: #e9e6ff">From January 1, 2027:</strong> IW FLAT on its own for <strong style="color: #7b5cff">$29.99</strong>, or the bundle for $140.99.</p>
+<p style="margin: 10px 0 0; color: #8d86b8; font-size: 15px">One license covers up to 2 of your computers. See the <a href="refunds.html">refund policy</a>.</p>
+</div>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Questions</h2>
+<details style="margin-top: 14px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">What is a headphone correction plugin?</summary><p style="margin: 10px 0 0; color: #cfcaf2">Every pair of headphones changes the sound. A correction plugin applies the opposite curve for your model, so what you hear is close to flat and your mixes translate to speakers, cars and earbuds.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">My headphones aren't in the list. What now?</summary><p style="margin: 10px 0 0; color: #cfcaf2">Email <a href="mailto:support@iwvox.com">support@iwvox.com</a> with the exact model. The list is built to grow, and updates are free.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">Does it work on speakers?</summary><p style="margin: 10px 0 0; color: #cfcaf2">No. IW FLAT corrects headphones only. Room and speaker correction needs a measurement of your own room.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">Do I need IW VOX to use it?</summary><p style="margin: 10px 0 0; color: #cfcaf2">No. IW FLAT is its own plug-in and works on any track or master. It's in the bundle during the launch sale, and sold on its own from January 1, 2027.</p></details>
+</main>
+<footer style="border-top: 1px solid #241b52; background: #07051a">
+<div class="follow"><p class="fhead">Follow IW VOX</p><div class="fbtns"><a class="fbtn fig" href="https://www.instagram.com/iwvox.official/" target="_blank" rel="noopener">Follow on Instagram</a><a class="fbtn ffb" href="https://www.facebook.com/profile.php?id=61596952829192" target="_blank" rel="noopener">Follow on Facebook</a></div><p class="fsub">@iwvox.official · new sounds, vocal tips and launch news</p></div>
+<div style="max-width: 820px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; color: #8d86b8; font-size: 14px">
+<span>© 2026 Infinity Wave Vox</span>
+<a href="https://www.threads.com/@iwvox.official" target="_blank" rel="noopener">Threads</a>
+<a href="index.html">Home</a>
+<a href="flat.html">IW FLAT</a>
+<a href="index.html#pricing">Pricing</a>
+<a href="trial.html">Free trial</a>
+<a href="guide.html">Guide</a>
+<a href="install.html">Install</a>
+<a href="compare.html">IW VOX vs others</a>
+<a href="all-in-one-vocal-plugin.html">All-in-one vs plug-in stack</a>
+<a href="mix-vocals-fl-studio.html">Mix vocals in FL Studio</a>
+<a href="support.html">Support</a>
+<a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="refunds.html">Refunds</a>
+<span style="flex-basis: 100%; text-align: center; font-size: 13px">Infinity Wave Vox is a DBA of Thor's Stone Global LLC.</span>
+</div>
+</footer>
+</div>
+</div>
+<template id="dc-tpl-Flat">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: #0a081e; min-height: 100vh">
+<div style="position: sticky; top: 0; z-index: 5"><div data-dc-mount="Header"></div></div>
+<main style="max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; line-height: 1.7; font-size: 17px; color: #d8d3f5">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7b5cff; letter-spacing: .12em">HEADPHONE CORRECTION PLUGIN</p>
+<h1 style="margin: 10px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(32px, 5.5vw, 56px); line-height: 1.05; color: #e9e6ff">IW FLAT: hear your mix, not your headphones</h1>
+<p style="margin: 18px 0 0; color: #b8b2e0">Every pair of headphones colors the sound: too much bass, a harsh peak, a dull top. Mix on that and your song sounds different everywhere else. Pick your headphones from <strong style="color: #e9e6ff">645 measured models</strong> and IW FLAT removes their coloring, so what you hear is close to what your listeners will.</p>
+<div style="margin-top: 28px"><img src="img/site_flat.webp" alt="IW FLAT correcting a pair of Sennheiser HD600 headphones: their measured curve, the correction and the flat result" style="width: 100%; height: auto; border-radius: 14px; border: 1px solid #2a2160"></div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="index.html#pricing" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px">Get IW VOX + IW FLAT</a>
+<a href="index.html#iwflat" style="border: 1px solid #7b5cff; color: #b9a8ff; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 24px; border-radius: 999px">See it on the main page</a>
+</div>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">How it works</h2>
+<ol style="margin: 14px 0 0; padding-left: 22px">
+<li>Put IW FLAT <strong style="color: #e9e6ff">last on your master bus</strong>.</li>
+<li>Pick your headphones from the list.</li>
+<li>Mix. Turn IW FLAT off before you export, because the correction is for your headphones, not your listeners. A “Turn off before export” sign blinks on IW FLAT while the correction is on, so you don't forget.</li>
+</ol>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">What's inside</h2>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #7b5cff">645</p><p style="margin: 6px 0 0; color: #cfcaf2">headphone models, from studio classics to earbuds</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #2de2e6">0 ms</p><p style="margin: 6px 0 0; color: #cfcaf2">added latency, so you can leave it on while you record</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 34px; color: #ff3cac">60</p><p style="margin: 6px 0 0; color: #cfcaf2">correction bands in 1/6 octaves, 20 Hz to 20 kHz</p></div>
+</div>
+<ul style="margin: 18px 0 0; padding-left: 22px">
+<li><strong style="color: #e9e6ff">Amount</strong>: full correction, or blend it in if you're used to your headphones' sound.</li>
+<li><strong style="color: #e9e6ff">Tilt</strong>: make the result a little warmer or brighter to taste.</li>
+<li><strong style="color: #e9e6ff">Automatic headroom</strong>: turns the level down by exactly what the correction boosts, so it never clips.</li>
+<li><strong style="color: #e9e6ff">Formats</strong>: VST3, AU and CLAP on Windows and macOS. Pro Tools (AAX) coming soon. Works in FL Studio, Ableton Live, Logic Pro, Studio One, Cubase, Reaper, Bitwig and more.</li>
+</ul>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Popular headphones in the list</h2>
+<p style="margin: 12px 0 0">Sony MDR-7506 · Audio-Technica ATH-M50x · Beyerdynamic DT 770 · Sennheiser HD600 and HD 280 · AKG K371 · Shure SRH840 · Apple AirPods · Beats, plus Hifiman, Audeze, Focal, Meze, Stax, FiiO and more. 59 Sennheiser models alone.</p>
+<p style="margin: 12px 0 0; color: #8d86b8; font-size: 15px">Corrections come from published measurements by Pragmatic Audio, oratory1990 and Rtings, through the AutoEq project.</p>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Price</h2>
+<div style="margin-top: 14px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px">
+<p style="margin: 0; color: #cfcaf2"><strong style="color: #e9e6ff">Launch sale, through December 31, 2026:</strong> IW FLAT comes in the IW VOX + IW FLAT bundle for <strong style="color: #2de2e6">$85.99</strong>, just $10 more than IW VOX alone.</p>
+<p style="margin: 10px 0 0; color: #cfcaf2"><strong style="color: #e9e6ff">From January 1, 2027:</strong> IW FLAT on its own for <strong style="color: #7b5cff">$29.99</strong>, or the bundle for $140.99.</p>
+<p style="margin: 10px 0 0; color: #8d86b8; font-size: 15px">One license covers up to 2 of your computers. See the <a href="refunds.html">refund policy</a>.</p>
+</div>
+
+<h2 style="margin: 40px 0 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #e9e6ff">Questions</h2>
+<details style="margin-top: 14px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">What is a headphone correction plugin?</summary><p style="margin: 10px 0 0; color: #cfcaf2">Every pair of headphones changes the sound. A correction plugin applies the opposite curve for your model, so what you hear is close to flat and your mixes translate to speakers, cars and earbuds.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">My headphones aren't in the list. What now?</summary><p style="margin: 10px 0 0; color: #cfcaf2">Email <a href="mailto:support@iwvox.com">support@iwvox.com</a> with the exact model. The list is built to grow, and updates are free.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">Does it work on speakers?</summary><p style="margin: 10px 0 0; color: #cfcaf2">No. IW FLAT corrects headphones only. Room and speaker correction needs a measurement of your own room.</p></details>
+<details style="margin-top: 10px; background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 22px 24px"><summary style="cursor: pointer; font-weight: 600">Do I need IW VOX to use it?</summary><p style="margin: 10px 0 0; color: #cfcaf2">No. IW FLAT is its own plug-in and works on any track or master. It's in the bundle during the launch sale, and sold on its own from January 1, 2027.</p></details>
+</main>
+<footer style="border-top: 1px solid #241b52; background: #07051a">
+<div class="follow"><p class="fhead">Follow IW VOX</p><div class="fbtns"><a class="fbtn fig" href="https://www.instagram.com/iwvox.official/" target="_blank" rel="noopener">Follow on Instagram</a><a class="fbtn ffb" href="https://www.facebook.com/profile.php?id=61596952829192" target="_blank" rel="noopener">Follow on Facebook</a></div><p class="fsub">@iwvox.official · new sounds, vocal tips and launch news</p></div>
+<div style="max-width: 820px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; color: #8d86b8; font-size: 14px">
+<span>© 2026 Infinity Wave Vox</span>
+<a href="https://www.threads.com/@iwvox.official" target="_blank" rel="noopener">Threads</a>
+<a href="index.html">Home</a>
+<a href="flat.html">IW FLAT</a>
+<a href="index.html#pricing">Pricing</a>
+<a href="trial.html">Free trial</a>
+<a href="guide.html">Guide</a>
+<a href="install.html">Install</a>
+<a href="compare.html">IW VOX vs others</a>
+<a href="all-in-one-vocal-plugin.html">All-in-one vs plug-in stack</a>
+<a href="mix-vocals-fl-studio.html">Mix vocals in FL Studio</a>
+<a href="support.html">Support</a>
+<a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="refunds.html">Refunds</a>
+<span style="flex-basis: 100%; text-align: center; font-size: 13px">Infinity Wave Vox is a DBA of Thor's Stone Global LLC.</span>
+</div>
+</footer>
+</div>
+</template>
+<template id="dc-tpl-Header">
+
+<header style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: rgba(10,8,30,.94); border-bottom: 1px solid #241b52">
+<nav class="topnav" aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 24px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #e9e6ff">
+<canvas ref="{{logo}}" aria-hidden="true" style="width: 52px; height: 28px; display: block"></canvas>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px">IW VOX</span>
+</a>
+<a class="hlink" href="index.html#features">Features</a>
+<a class="hlink" href="flat.html">IW FLAT</a>
+<a class="hlink" href="index.html#pricing">Pricing</a>
+<a class="hlink" href="guide.html">Guide</a>
+<a class="hlink" href="install.html">Install</a>
+<a class="hlink" href="support.html">Support</a>
+<span class="navbtns">
+<a class="ntrial" href="trial.html"><span class="tlong">7-Day Free Trial</span><span class="tshort">Free trial</span></a>
+<a class="ncta" href="{{ctaHref}}" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">{{ctaText}}<span class="nprice">{{ctaPrice}}</span></a>
+</span>
+<button type="button" class="burger" aria-label="{{burgerLabel}}" aria-controls="mobile-menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}">{{burgerIcon}}</button>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="mmenu" id="mobile-menu">
+<a href="index.html#features" onClick="{{closeMenu}}">Features</a>
+<a href="index.html#demo" onClick="{{closeMenu}}">Try it</a>
+<a href="index.html#assist" onClick="{{closeMenu}}">VOX ASSIST</a>
+<a href="flat.html" onClick="{{closeMenu}}">IW FLAT</a>
+<a href="index.html#pricing" onClick="{{closeMenu}}">Pricing</a>
+<a href="guide.html" onClick="{{closeMenu}}">Guide</a>
+<a href="install.html" onClick="{{closeMenu}}">Install</a>
+<a href="support.html" onClick="{{closeMenu}}">Support</a>
+</div>
+</sc-if>
+</header>
+</template>
+<script src="dc-lite.js?v=34"></script>
+<script>
+DCLite.define("Flat", function (DCLogic) {
+
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+
+return Component;
+}, {});
+DCLite.define("Header", function (DCLogic) {
+
+// store open from Nov 27 2026 (sales start when Dodo approves; see checkout.json); launch prices end Dec 31 2026 23:59 US Eastern
+const LAUNCH_AT = Date.UTC(2026, 10, 27, 5, 0, 0);
+const SALE_END = Date.UTC(2027, 0, 1, 4, 59, 59);
+function drawLogo(ctx, w, h, time) {
+  const TAU = Math.PI * 2, N = 120, cols = [[45, 226, 230], [123, 92, 255], [255, 60, 172]];
+  const s = Math.min(w * 0.36, h * 0.8), cx = w / 2, cy = h / 2, lw = Math.max(1, s / 34);
+  const lem = (t, sc) => { const d = 1 + Math.sin(t) ** 2; return [sc * Math.cos(t) / d, sc * Math.sin(t) * Math.cos(t) / d]; };
+  const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+  ctx.clearRect(0, 0, w, h);
+  for (let k = 0; k < 7; k++) {
+    const u = k / 6, sc = s * (0.84 + 0.32 * u), ph = u * 2.1 + time * (0.6 + 0.25 * u);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const t = i / N * TAU, p = lem(t, sc), q = lem(t + 0.01, sc);
+      let tx = q[0] - p[0], ty = q[1] - p[1]; const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
+      const env = Math.abs(Math.cos(t)) ** 1.5, wave = Math.sin(t * 6 + ph) * (0.6 + 0.4 * Math.sin(t * 3 - ph * 0.5));
+      const x = cx + p[0] - ty * wave * env * s * 0.15, y = cy + p[1] + tx * wave * env * s * 0.15;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    const c = u < 0.5 ? mix(cols[0], cols[1], u * 2) : mix(cols[1], cols[2], (u - 0.5) * 2);
+    ctx.strokeStyle = 'rgba(' + c.join(',') + ',0.85)'; ctx.lineWidth = lw; ctx.stroke();
+  }
+  ctx.fillStyle = 'rgb(255,235,255)'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.06, 0, TAU); ctx.fill();
+}
+class Component extends DCLogic {
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+  renderVals() {
+    if (!this._ref) {
+      this._ref = (el) => {
+        if (this._raf) cancelAnimationFrame(this._raf);
+        this._raf = 0;
+        if (!el) return;
+        const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const frame = (ms) => {
+          const dpr = window.devicePixelRatio || 1, w = el.clientWidth, h = el.clientHeight;
+          if (w && h) {
+            if (el.width !== Math.round(w * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(h * dpr); }
+            const ctx = el.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawLogo(ctx, w, h, still ? 1.5 : ms / 1000);
+          }
+          if (!still) this._raf = requestAnimationFrame(frame);
+        };
+        this._raf = requestAnimationFrame(frame);
+      };
+    }
+    const mode = (() => { try { const q = new URLSearchParams(location.search).get('view'); if (q === 'launch') sessionStorage.setItem('iwvView', 'launch'); if (q === 'launch' || sessionStorage.getItem('iwvView') === 'launch') return 'launch'; } catch (e) {} return this.props.mode ?? 'auto'; })();
+    const now = Date.now();
+    const launch = mode === 'launch' || (mode === 'auto' && now >= LAUNCH_AT);
+    const price = now > SALE_END ? '$140.99' : '$85.99';
+    const menuOpen = !!(this.state && this.state.menu);
+    this._tm = this._tm || (() => this.setState({ menu: !(this.state && this.state.menu) }));
+    this._cm = this._cm || (() => this.setState({ menu: false }));
+    const menuVals = { menuOpen, menuExpanded: menuOpen ? 'true' : 'false', burgerIcon: menuOpen ? '✕' : '☰', burgerLabel: menuOpen ? 'Close menu' : 'Open menu', toggleMenu: this._tm, closeMenu: this._cm };
+    return {
+      ...menuVals,
+      logo: this._ref,
+      ctaText: launch ? 'Get the bundle' : 'See launch pricing',
+      ctaPrice: launch ? ' · ' + price : '',
+      ctaHref: 'index.html#pricing',
+    };
+  }
+}
+
+return Component;
+}, {"mode": "auto"});
+DCLite.mount(document.getElementById('dc-root'), "Flat", {});
+</script>
+</body>
+</html>

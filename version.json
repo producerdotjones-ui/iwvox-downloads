@@ -1,0 +1,10 @@
+{
+ "iwvox": {
+  "version": "0.58.0",
+  "note": "New: clearer names for presets, effects and mic sounds. Your saved projects open as before."
+ },
+ "iwflat": {
+  "version": "1.2.0",
+  "note": "New: works with the IW VOX free trial."
+ }
+}

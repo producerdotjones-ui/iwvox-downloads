@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IW VOX: All-in-One Vocal Chain Plugin | VST3, AU, CLAP</title>
+<link rel="canonical" href="https://iwvox.com/">
+<meta name="description" content="IW VOX is an all-in-one vocal plugin: cleanup, EQ, compression, de-essing, pitch correction, harmonies, delay and reverb in one chain. VST3/AU/CLAP, Windows &amp; Mac.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="#0a081e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Infinity Wave Vox">
+<meta property="og:title" content="IW VOX: your whole vocal chain. One plug-in.">
+<meta property="og:description" content="An all-in-one vocal chain plugin: cleanup, EQ, compression, pitch correction, harmonies, delay and reverb in one window, with an assistant that hears your voice. Windows &amp; Mac.">
+<meta property="og:url" content="https://iwvox.com/">
+<meta property="og:image" content="https://iwvox.com/iwvox-share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IW VOX: your whole vocal chain. One plug-in.">
+<meta name="twitter:description" content="An all-in-one vocal chain plugin: cleanup, EQ, compression, pitch correction, harmonies, delay and reverb in one window, with an assistant that hears your voice. Windows &amp; Mac.">
+<meta name="twitter:image" content="https://iwvox.com/iwvox-share-1200x630.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a081e}
+a{color:#2de2e6}a:hover{color:#ff3cac}
+.shot{width:100%;height:auto;display:block;border-radius:14px;border:1px solid #3a2e78;box-shadow:0 30px 80px rgba(123,92,255,.25)}
+.hs{position:absolute;background:rgba(45,226,230,.08);border:2px solid rgba(45,226,230,.55);border-radius:6px;cursor:pointer;padding:0}
+.hs:hover,.hs:focus-visible{background:rgba(255,60,172,.22);border-color:#ff3cac;outline:none}
+.navlink{text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:760px){.navlink{display:none}}
+.burger{display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;border:1px solid #3a2e78;background:#130e2c;color:#e9e6ff;font:600 24px Inter,sans-serif;cursor:pointer;padding:0}
+.buystrip{margin:56px auto 0;max-width:820px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;padding:20px 22px;border-radius:20px;border:1px solid #3a2e78;background:linear-gradient(90deg,rgba(45,226,230,.08),rgba(255,60,172,.12))}
+.buystrip p{margin:0;font-size:17px;color:#e9e6ff}
+.buystrip a.go{background:#ff3cac;color:#0a081e;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px}
+[id]{scroll-margin-top:84px}
+.mbar{display:none}
+@media (max-width:760px){.mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:20;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:18px;border:1px solid #3a2e78;background:rgba(10,8,30,.96);box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .25s ease}.mbar.on{transform:none}.mbar p{margin:0;font-size:14px;line-height:1.3;text-align:left;color:#e9e6ff}.mbar a{flex:0 0 auto;background:#ff3cac;color:#0a081e;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px}.mbarpad{height:84px}}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+.mmenu{display:none}
+@media (max-width:760px){.burger{display:flex}.mmenu{display:flex;flex-direction:column;padding:6px 20px 18px;border-top:1px solid #241b52;background:rgba(10,8,30,.98)}}
+.mmenu a{display:block;padding:14px 4px;border-bottom:1px solid #1d1645;color:#e9e6ff;text-decoration:none;font-size:17px;text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.mmenu a:last-child{border-bottom:0}
+@media (max-width:760px){.topnav{justify-content:space-between!important;flex-wrap:nowrap!important;gap:8px!important;padding:10px 14px!important}.nprice{display:none}.ncta{font-size:13px!important;padding:10px 14px!important;white-space:nowrap}.burger{width:44px;height:44px;flex:0 0 auto}
+.herobuy a{flex:1 1 100%;text-align:center}}
+
+.ntrial{background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(255,225,77,.3)}.ntrial .tshort,.trialbtn .tshort{display:none}.trialbtn{background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;border-radius:999px;box-shadow:0 10px 30px rgba(255,225,77,.35)}.ctrial{margin-top:10px;display:block;text-align:center;background:#ffe14d;color:#0a081e;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:999px}.navbtns{display:flex;align-items:center;gap:10px}@media (min-width:761px){.topnav{column-gap:20px!important}}@media (min-width:761px) and (max-width:1399px){.topnav .nprice{display:none}}@media (max-width:760px){.navbtns{gap:8px}}@media (max-width:350px){.navbtns{gap:6px}}@media (max-width:760px){.ntrial{font-size:13px;padding:10px 12px}.ntrial .tlong,.trialbtn .tlong{display:none}.ntrial .tshort,.trialbtn .tshort{display:inline}.mbar a.mtrial{background:#ffe14d;padding:12px 14px}}@media (max-width:430px){.topnav>a:first-child>span{display:none}}@media (max-width:350px){.topnav{gap:6px!important;padding:10px 8px!important}.ntrial,.ncta{font-size:12px!important;padding:9px 8px!important}.mbar p{font-size:12px!important}}
+.follow{text-align:center;padding:30px 24px 4px}.follow .fhead{margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;color:#e9e6ff}.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}.fbtn{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px;white-space:nowrap}.fbtn.fig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af);box-shadow:0 8px 24px rgba(221,42,123,.3)}.fbtn.ffb{background:#1877f2;box-shadow:0 8px 24px rgba(24,119,242,.3)}.follow .fsub{margin:10px 0 0;font-size:13px;color:#8d86b8}@media (max-width:420px){.fbtn{flex:1 1 100%;text-align:center}}
+.wyg{margin:30px auto 0;max-width:820px;text-align:left;background:#130e2c;border:1px solid #2a2160;border-radius:18px;padding:22px 24px}.wyg h3{margin:0;font-family:Unbounded,sans-serif;font-size:18px;color:#e9e6ff;text-align:center}.wyg ul{list-style:none;margin:16px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;max-width:780px}.wyg li{position:relative;flex:0 1 230px;padding-left:26px;font-size:15px;line-height:1.5;color:#d8d3f5;text-align:left}@media (max-width:560px){.wyg li{flex:1 1 100%}}.wyg li:before{content:"\2713";position:absolute;left:0;top:0;color:#ffe14d;font-weight:700}
+</style>
+<script src="/px.js"></script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "Organization",
+"@id": "https://iwvox.com/#org",
+"name": "Infinity Wave Vox",
+"url": "https://iwvox.com/",
+"logo": "https://iwvox.com/icon-512.png",
+"email": "support@iwvox.com"
+},
+{
+"@type": "WebSite",
+"@id": "https://iwvox.com/#site",
+"name": "IW VOX",
+"url": "https://iwvox.com/",
+"publisher": {
+"@id": "https://iwvox.com/#org"
+}
+},
+{
+"@type": "FAQPage",
+"@id": "https://iwvox.com/#faq",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "Is IW VOX worth it?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "All-in-one vocal plug-ins often list for $150 to $300. IW VOX is $75.99 during the launch sale ($115.99 from January 1), or $85.99 with IW FLAT, as a one-time purchase with free updates. In one window you get 14 sections in the order that works, 690 full-chain presets, 7 harmony voices, 16 reverb types and VOX ASSIST. The easiest way to decide: try it free for 7 days on your own vocal, no card needed."
+}
+},
+{
+"@type": "Question",
+"name": "How does IW VOX compare with other vocal plug-ins?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Many vocal plug-ins do one job, like a tuner or a reverb, so a full chain means stacking several. Other all-in-one vocal plug-ins often list for $150 to $300, and some are sold by subscription. IW VOX puts cleanup, EQ, compression, tuning and harmony, pitch editing, effects, delay, reverb and a limiter in one window for a one-time price, and LISTEN & SET sets the chain up from about 10 seconds of your voice."
+}
+},
+{
+"@type": "Question",
+"name": "What is a vocal chain plugin?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "A vocal chain is the set of effects a vocal goes through in a mix: cleanup, EQ, compression, de-essing, pitch correction, saturation, delay and reverb. Usually that means stacking six to ten separate plugins. IW VOX is an all-in-one vocal chain plugin: every one of those steps is inside one VST3, AU or CLAP plugin, already in the order that works, for FL Studio, Ableton Live, Logic Pro, Studio One, Cubase, Reaper and other DAWs on Windows and Mac."
+}
+},
+{
+"@type": "Question",
+"name": "Does it work in my DAW?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes, if your DAW loads VST3, CLAP or AU plug-ins: Ableton Live, FL Studio, Logic Pro, Cubase, Studio One, Reaper, Bitwig and others, on Windows and macOS. Pro Tools isn't supported yet: it only loads AAX plug-ins. A Pro Tools (AAX) version is coming soon as a free update for IW VOX owners."
+}
+},
+{
+"@type": "Question",
+"name": "Can I record through it live?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. TRACKING mode runs the whole chain at near-zero delay with tuning on, so you can sing through it while you record or perform. Switch it off when you mix for the best quality."
+}
+},
+{
+"@type": "Question",
+"name": "I'm new to mixing. Is it hard to use?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Start from one of the 690 presets, let LISTEN & SET build a chain for your voice, or type \"coach me\" and VOX ASSIST walks you through it step by step. Hover any control and the bar at the bottom explains it."
+}
+},
+{
+"@type": "Question",
+"name": "Does it replace my other vocal plug-ins?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "For most vocals, yes: cleanup, EQ, compression, de-essing, tuning, harmonies, saturation, effects, delay, reverb, width and a limiter are all inside, in one chain. You can still add other plug-ins before or after it."
+}
+},
+{
+"@type": "Question",
+"name": "Will it work for rap, singing and ad-libs?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. Each song part (Verse, Hook, Bridge, Ad-Lib) can have its own sound, and the presets cover rap, melodic, R&B, pop, rock, metal, K-pop and more."
+}
+},
+{
+"@type": "Question",
+"name": "Is it heavy on my CPU?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Turn off the sections you don't use, freeze section copies, and watch the CPU of every section in Settings to see where the load is."
+}
+},
+{
+"@type": "Question",
+"name": "Does VOX ASSIST need the internet?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. VOX ASSIST, LISTEN and COACH all run inside the plug-in, offline. Your voice never leaves your computer."
+}
+},
+{
+"@type": "Question",
+"name": "How does activation work?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Enter the license key from your receipt once while online. One license covers up to 2 of your computers (for example a desktop and a laptop), and you can deactivate one to move it. A bundle key unlocks both plug-ins on each of those 2 computers. After activation IW VOX works offline; when you're online it quietly re-checks your license now and then, and only asks you to connect if it hasn't been able to for 60 days."
+}
+},
+{
+"@type": "Question",
+"name": "Is tax included in the price?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "No. Prices are in US dollars, and sales tax or VAT is added at checkout where your country or state charges it. You see the exact total before you pay."
+}
+},
+{
+"@type": "Question",
+"name": "Lost your license key or receipt?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Open My purchases (keys & downloads) at the bottom of any page and enter the email you bought with. You'll get a sign-in link by email, no password needed. There you can see your license keys, receipts and invoices any time."
+}
+},
+{
+"@type": "Question",
+"name": "Can I save and share my sounds?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Yes. Save your own presets and chains, and export a preset, a whole chain or a pack of artist profiles as a file to send to another artist or studio."
+}
+},
+{
+"@type": "Question",
+"name": "What does IW FLAT do, and where do I put it?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "It corrects your headphones' coloring so you hear your mix more like it really is. Put it last on your master, and turn it off before you export."
+}
+}
+]
+}
+]
+}
+</script>
+<script>
+(function(){try{
+var now=Date.now(), launch=now>=Date.UTC(2026,10,27,5,0,0), after=now>Date.UTC(2027,0,1,4,59,59);
+function offer(price,url){var o={"@type":"Offer","price":price,"priceCurrency":"USD","url":url,"seller":{"@id":"https://iwvox.com/#org"},
+ "availability":launch?"https://schema.org/InStock":"https://schema.org/PreOrder"};
+ if(launch&&!after){o.priceValidUntil="2026-12-31";}  return o;}
+var base={"@type":["Product","SoftwareApplication"],"applicationCategory":"MultimediaApplication","applicationSubCategory":"Audio plugin",
+ "operatingSystem":"Windows 10 or later, macOS","brand":{"@type":"Brand","name":"Infinity Wave Vox"},"image":"https://iwvox.com/iwvox-share-1200x630.png"};
+var vox=Object.assign({},base,{"@id":"https://iwvox.com/#iwvox","name":"IW VOX","url":"https://iwvox.com/",
+ "description":"All-in-one vocal chain plugin (VST3, AU, CLAP) with cleanup, EQ, compression, a resonance tamer, de-essing, pitch correction, harmonies, delay, reverb and the VOX ASSIST mixing assistant.",
+ "offers":offer(after?"115.99":"75.99","https://iwvox.com/#pricing")});
+var bundle=Object.assign({},base,{"@id":"https://iwvox.com/#bundle","name":"IW VOX + IW FLAT Bundle","url":"https://iwvox.com/#pricing",
+ "description":"IW VOX vocal chain plugin plus IW FLAT headphone correction plugin.","offers":offer(after?"140.99":"85.99","https://iwvox.com/#pricing")});
+var el=document.createElement('script');el.type='application/ld+json';el.text=JSON.stringify({"@context":"https://schema.org","@graph":[vox,bundle]});
+document.head.appendChild(el);}catch(e){}})();
+</script>
+</head>
+<body>
+<div id="dc-root">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: #0a081e; min-height: 100vh; text-align: center">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(10,8,30,.92); border-bottom: 1px solid #241b52">
+<nav class="topnav" aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 26px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #e9e6ff">
+<canvas aria-hidden="true" style="width: 52px; height: 28px; display: block" width="52" height="28"></canvas>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px">IW VOX</span>
+</a>
+<a class="navlink" href="#demo" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Try it</a>
+<a class="navlink" href="#features" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Features</a>
+<a class="navlink" href="#assist" style="color: #e9e6ff; text-decoration: none; font-size: 15px">VOX ASSIST</a>
+<a class="navlink" href="flat.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">IW FLAT</a>
+<a class="navlink" href="#pricing" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Pricing</a>
+<a class="navlink" href="guide.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Guide</a>
+<a class="navlink" href="install.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Install</a>
+<a class="navlink" href="support.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Support</a>
+<span class="navbtns">
+<a class="ntrial" href="trial.html"><span class="tlong">7-Day Free Trial</span><span class="tshort">Free trial</span></a>
+
+<a class="ncta" href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Buy the bundle<span class="nprice"> · $85.99</span></a>
+
+
+</span>
+<button type="button" class="burger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+</nav>
+
+</header>
+
+<section id="top" style="background: radial-gradient(900px 520px at 50% 0%, #2a1466 0%, rgba(10,8,30,0) 72%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px">
+<canvas role="img" aria-label="The Infinity Wave logo: an infinity sign woven from glowing strands with a sound wave flowing through it" style="width: min(320px, 72vw); aspect-ratio: 2.2 / 1; display: block; margin: 0 auto 14px" width="320" height="145"></canvas>
+<p style="margin: 0 0 22px; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; border: 1px solid #5a4318; border-radius: 999px; padding: 6px 14px">Launch sale on now · ends Dec 31 · Windows &amp; macOS</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(38px, 6.6vw, 92px); line-height: 1; letter-spacing: -.01em">YOUR WHOLE <span style="color: #2de2e6">VOCAL CHAIN.</span><br><span style="color: #ff3cac">ONE PLUG-IN.</span></h1>
+<div class="herobuy" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px">
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px; box-shadow: 0 10px 30px rgba(255,60,172,.35)">Buy IW VOX + IW FLAT · $85.99</a>
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksp3L3C0TjA8EOtsmg?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="border: 1px solid #2de2e6; color: #2de2e6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px">Buy IW VOX · $75.99</a>
+<a class="trialbtn" href="trial.html" style="font-size: 17px; padding: 16px 28px"><span class="tlong">7-Day Free Trial · no card needed</span><span class="tshort">7-Day Free Trial</span></a>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; color: #ffb347">Launch sale: save $55 on the bundle or $40 on IW VOX (vs. January prices). IW FLAT is just $10 more.</p>
+<p style="margin: 8px 0 0; font-size: 14px; color: #8d86b8">One-time purchase · Windows &amp; macOS · VST3, CLAP, AU (Pro Tools AAX coming soon) · instant download and license key</p>
+<p style="margin: 22px auto 0; font-size: 20px; line-height: 1.55; color: #cfcaf2; max-width: 680px">IW VOX takes a raw vocal to a finished, mix-ready sound in one window: cleanup, EQ, compression, tuning, harmonies, effects and space, all built to work together. The all-in-one vocal chain plugin.</p>
+<div id="listen" aria-label="Hear the difference" style="margin: 30px auto 0; max-width: 620px; background: rgba(19,14,44,.92); border: 1px solid #2a2160; border-radius: 20px; padding: 18px 18px 14px; text-align: left">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #2de2e6; text-align: center">HEAR THE DIFFERENCE · SAME VOCAL, SAME LOUDNESS</p>
+<div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap">
+<button type="button" aria-pressed="true" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #ff3cac; background: #ff3cac; color: #0a081e; font: 600 13px Inter, sans-serif; cursor: pointer">Pop</button><button type="button" aria-pressed="false" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2de2e6; background: transparent; color: #e9e6ff; font: 600 13px Inter, sans-serif; cursor: pointer">Melodic trap</button><button type="button" aria-pressed="false" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #7b5cff; background: transparent; color: #e9e6ff; font: 600 13px Inter, sans-serif; cursor: pointer">Voice-over</button>
+</div>
+<div style="margin-top: 14px; display: flex; gap: 10px; align-items: center">
+<button type="button" aria-label="Play Pop vocal" style="flex: 0 0 56px; height: 56px; border-radius: 999px; border: 0; background: #ff3cac; color: #0a081e; font: 700 19px Inter, sans-serif; cursor: pointer">▶</button>
+<div role="group" aria-label="Choose version" style="flex: 1; display: flex; background: #0a081e; border: 1px solid #3a2e78; border-radius: 999px; padding: 4px">
+<button type="button" aria-pressed="false" style="flex: 1; min-height: 46px; border-radius: 999px; border: 0; background: transparent; color: #cfcaf2; font: 600 15px Inter, sans-serif; cursor: pointer">Raw vocal</button>
+<button type="button" aria-pressed="true" style="flex: 1; min-height: 46px; border-radius: 999px; border: 0; background: #ff3cac; color: #0a081e; font: 600 15px Inter, sans-serif; cursor: pointer">With IW VOX</button>
+</div>
+</div>
+<div style="margin-top: 12px; height: 6px; background: #0a081e; border-radius: 999px; overflow: hidden; cursor: pointer"><div style="height: 100%; width: 0%; background: #ff3cac"></div></div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #8d86b8; text-align: center">Press play, then flip between Raw vocal and With IW VOX</p>
+<p style="margin: 6px 0 0; font-size: 13px; color: #cfcaf2; text-align: center">Every clip is a real raw vocal, run through IW VOX.</p>
+</div>
+<div style="margin: 34px auto 0; max-width: 360px; position: relative">
+<video id="iwvox-ad" src="iwvox-commercial.mp4?v=058" poster="iwvox-commercial-poster.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="IW VOX launch commercial" style="width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 22px; border: 1px solid #3a2e78; box-shadow: 0 30px 90px rgba(255,60,172,.28), 0 0 0 6px rgba(123,92,255,.12); background: #000"></video>
+<button type="button" onclick="var v=document.getElementById('iwvox-ad');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}this.textContent=v.muted?'🔊 Tap for sound':'🔇 Mute';" style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,8,30,.72); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">🔊 Tap for sound</button>
+</div>
+
+<div id="notify" style="margin: 34px auto 0; max-width: 620px; background: rgba(19,14,44,.85); border: 1px solid #3a2e78; border-radius: 20px; padding: 22px 20px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; letter-spacing: .1em">LAUNCH SALE ENDS DECEMBER 31</p>
+<div role="timer" aria-live="off" style="margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap">
+
+<div style="min-width: 76px; background: #0a081e; border: 1px solid #2a2160; border-radius: 12px; padding: 10px 6px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: #e9e6ff">33</p><p style="margin: 2px 0 0; font-size: 12px; color: #8d86b8">days</p></div>
+
+<div style="min-width: 76px; background: #0a081e; border: 1px solid #2a2160; border-radius: 12px; padding: 10px 6px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: #e9e6ff">06</p><p style="margin: 2px 0 0; font-size: 12px; color: #8d86b8">hours</p></div>
+
+<div style="min-width: 76px; background: #0a081e; border: 1px solid #2a2160; border-radius: 12px; padding: 10px 6px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: #e9e6ff">33</p><p style="margin: 2px 0 0; font-size: 12px; color: #8d86b8">minutes</p></div>
+
+<div style="min-width: 76px; background: #0a081e; border: 1px solid #2a2160; border-radius: 12px; padding: 10px 6px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: #e9e6ff">11</p><p style="margin: 2px 0 0; font-size: 12px; color: #8d86b8">seconds</p></div>
+
+</div>
+<div class="co-only">
+<p style="margin: 16px 0 0; font-size: 15px; color: #cfcaf2">Checkout is opening very soon. Get an email the moment it's live, plus a heads-up before the launch price ends:</p>
+<div data-dc-mount="KitSignup" id="kit-signup" style="margin-top: 14px"></div>
+</div>
+</div>
+<p style="margin: 12px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8d86b8">VST3 · CLAP · AU · Pro Tools (AAX) coming soon · Ableton, FL Studio, Logic, Cubase and more</p>
+<div style="margin: 52px auto 0; max-width: 1040px"><img class="shot" src="img/site_tune.webp?v=0580" alt="The IW VOX window with the Tune section open: key, scale, retune speed and the live pitch display"></div>
+</div>
+</section>
+
+<section id="numbers" style="border-top: 1px solid #241b52; border-bottom: 1px solid #241b52; background: #0e0b26">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">BY THE NUMBERS</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">A whole studio rack, inside one plug-in.</h2>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">14</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">sections in one chain, in the order that works</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">16</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">reverb types: plate, hall, chamber, spring, bloom, vocal booth and more, layered up to 3 deep</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">10</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">compressor styles (VCA, FET, opto, tube and more), two in series, plus multiband and the SMOOTH resonance tamer</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">32</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">effects in the 6-slot FX rack, with 1,100+ ready rack chains</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">24</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">saturation and distortion flavors: tape, tube, console, fuzz, amp and more</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">7</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">harmony voices, plus a 4-voice doubler</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">110</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">FX pad kits in 10 categories for live performance</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">690</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">full-chain presets, including 191 Signature Styles</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">939</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">real microphones in the Mic Modeler, with measured curves</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">645</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">headphone models IW FLAT corrects</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">4</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">song-part scenes: Verse, Hook, Bridge and Ad-Lib</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">6</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">level rider modes that even out every word</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">4,300+</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">section presets, so every part of the chain has its own starting points</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">21</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">song template packs: Verse, Hook, Bridge and Ad-Lib sounds in one click</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">31</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">scales for tuning, from major and minor to Hirajoshi, or your own</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">300+</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">motion presets for LFOs and envelopes that move any setting</p></div>
+</div>
+</div>
+</section>
+
+<section id="demo" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">TRY IT</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Click around the plug-in.</h2>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Click the glowing buttons on the screen, the way you would in your DAW, or pick any of the 21 screens below.</p>
+<div style="margin-top: 32px; position: relative">
+<img class="shot" src="img/site_tune.webp?v=0580" alt="IW VOX Tune screen">
+
+<button type="button" class="hs" aria-label="Open Cleanup" title="Open Cleanup" style="left: 13.08%; top: 29.65%; width: 4.84%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open EQ" title="Open EQ" style="left: 18.37%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Dynamics" title="Open Dynamics" style="left: 23.30%; top: 29.65%; width: 4.66%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Harmony" title="Open Harmony" style="left: 33.15%; top: 29.65%; width: 4.66%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Pitch Edit" title="Open Pitch Edit" style="left: 38.17%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Tone" title="Open Tone" style="left: 43.01%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Vox Arp" title="Open Vox Arp" style="left: 47.94%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open FX" title="Open FX" style="left: 52.87%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open FX Rack" title="Open FX Rack" style="left: 57.80%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Doubler" title="Open Doubler" style="left: 62.72%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Delay" title="Open Delay" style="left: 67.65%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Reverb" title="Open Reverb" style="left: 72.58%; top: 29.65%; width: 4.48%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Imager" title="Open Imager" style="left: 77.51%; top: 29.65%; width: 4.21%; height: 3.02%"></button>
+
+<button type="button" class="hs" aria-label="Open Mic Modeler" title="Open Mic Modeler" style="left: 1.97%; top: 25.81%; width: 7.89%; height: 2.79%"></button>
+
+<button type="button" class="hs" aria-label="Open Perform" title="Open Perform" style="left: 55.82%; top: 25.93%; width: 5.11%; height: 2.79%"></button>
+
+<button type="button" class="hs" aria-label="Open Listen &amp; Set" title="Open Listen &amp; Set" style="left: 61.65%; top: 25.93%; width: 4.66%; height: 2.79%"></button>
+
+<button type="button" class="hs" aria-label="Open Presets" title="Open Presets" style="left: 33.15%; top: 2.79%; width: 17.65%; height: 3.72%"></button>
+
+<button type="button" class="hs" aria-label="Open Mixer" title="Open Mixer" style="left: 68.37%; top: 25.93%; width: 6.90%; height: 2.79%"></button>
+
+<button type="button" class="hs" aria-label="Open Templates" title="Open Templates" style="left: 49.19%; top: 25.93%; width: 6.09%; height: 2.79%"></button>
+
+<button type="button" class="hs" aria-label="Open VOX ASSIST" title="Open VOX ASSIST" style="left: 40.14%; top: 10.81%; width: 9.50%; height: 1.74%"></button>
+
+</div>
+<div style="margin: 22px auto 0; max-width: 760px; min-height: 96px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px; color: #2de2e6">TUNE</p>
+<p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #cfcaf2">Pick the key and scale, then set how hard the tuning grabs: fast for the robotic sound, slow and human for correction nobody hears. The piano shows which notes it snaps to, and the graph shows what you sang and what comes out.</p>
+</div>
+<div role="group" aria-label="Plug-in sections" style="margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #2de2e6; background: #2de2e6; color: #0a081e; font: 600 14px Inter, sans-serif; cursor: pointer">Tune</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Harmony</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Pitch Edit</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Cleanup</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">EQ</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Dynamics</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Tone</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Vox Arp</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">FX</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">FX Rack</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Doubler</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Delay</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Reverb</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Imager</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">VOX ASSIST</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Mic Modeler</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Mixer</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Templates</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Perform</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Listen &amp; Set</button>
+
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Presets</button>
+
+</div>
+<div class="buystrip" style="border-color: #ffe14d"><p><strong style="color: #ffe14d">Want it in your own DAW?</strong> Try IW VOX and IW FLAT free for 7 days on Windows or Mac. No card needed.</p><a class="go" href="trial.html" style="background: #ffe14d; color: #0a081e">Start 7-Day Free Trial</a></div>
+<div class="buystrip"><p>IW VOX + IW FLAT for $85.99 during the launch sale. IW VOX alone $75.99.</p><a class="go" href="#pricing">See prices</a></div>
+</section>
+
+<section id="features" style="max-width: 1080px; margin: 0 auto; padding: 96px 24px 16px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">THE CHAIN</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Everything a vocal goes through, in the order that works.</h2>
+<p style="margin: 22px auto 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #8d86b8; max-width: 760px">cleanup › EQ › dynamics › tune + harmony › pitch edit › tone › vox arp › FX › rack › doubler › delay › reverb › imager › limiter</p>
+</section>
+
+<section aria-label="Tune and harmony" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Tune hard or keep it natural. Stack the harmonies.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">From the robotic hard-tune sound to correction nobody hears. Up to seven harmony voices, each placed left to right and front to back, plus backing-singer styles that arrange the stack for you.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_harm.webp?v=0580" alt="IW VOX Harmony section with voice settings and a 3D placement grid"></div>
+</section>
+
+<section aria-label="EQ" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">An EQ that finds the problems for you.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Twelve bands over a live spectrum. FIND RESONANCES points at the harsh spots, and match EQ shapes your vocal toward a reference track.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_eq.webp?v=0580" alt="IW VOX EQ with twelve bands over a live spectrum"></div>
+</section>
+
+<section aria-label="Dynamics" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">10 compressor styles, multiband, SMOOTH and a level rider.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Run two compressors in series, from punchy FET to smooth opto and tube glue. A multiband stage tames low-mid build-up, the rider keeps every word at the same level before anything squashes it, and the new SMOOTH resonance tamer pulls down rings, harsh spots and boom only while they stick out, with no added latency.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_dyn.webp?v=0580" alt="IW VOX Dynamics section with two compressors and the gain reduction graph"></div>
+</section>
+
+<section aria-label="Space" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">16 reverbs. Space that sits behind the vocal.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Layer up to three reverbs, from plate and hall to church, cave and a swelling bloom. Synced delays throw the last word of each line, and everything ducks out of the way while you sing.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_rev.webp?v=0580" alt="IW VOX Reverb section with layered reverbs and a decay display"></div>
+</section>
+
+<section aria-label="Pitch Edit" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Fix any note by hand. Drag the melody into your DAW.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Capture your take and Pitch Edit shows every note on a piano roll. Drag notes, draw the pitch line, mute, slice or change the volume of a single word, then RENDER WAV or DRAG MIDI to take the result, or your melody as MIDI, straight into your song.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/d_pitch.webp?v=0580" alt="IW VOX Pitch Edit: captured notes on a piano roll with the editing tools above"></div>
+</section>
+
+<section aria-label="FX Rack" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">32 effects in a 6-slot rack. 1,100+ ready chains.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Stack pitch shifters, distortion, filters, comb filters, tremolo, stutter, tape stop, granular, vocoder, hyper multiband and more, in any order. Each slot has 6 knobs and its own presets, and the rack activity view shows how hard each one is working.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/d_rack.webp?v=0580" alt="IW VOX FX Rack with a pitch shifter, phase distortion and ladder filter loaded, and the rack activity meters below"></div>
+</section>
+
+<section id="perform" style="margin-top: 56px; border-top: 1px solid #241b52; background: radial-gradient(800px 420px at 50% 0%, #241552 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 88px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; letter-spacing: .12em">PERFORM MODE</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Play your vocal like an instrument.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Drag the MORPH pad to blend your Verse, Hook, Bridge and Ad-Lib sounds, and fire FX pads in time with the song: throws, washes, stutters, tape stops, filter sweeps, phone voice, octave drops. 110 pad kits in 10 categories, and all of it automates in your DAW.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_perform.webp?v=0580" alt="IW VOX Perform mode: the MORPH pad between four scenes and eight FX pads"></div>
+</div>
+</section>
+
+<section id="listen-coach" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">LISTEN &amp; COACH</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">It hears your voice and helps you mix it.</h2>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #2de2e6">LISTEN &amp; SET</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Sing about 10 seconds and pick a style (trap, R&amp;B, rock, K-pop and more). IW VOX hears your voice, your mic and your room, then sets the chain up for them.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #ff3cac">LISTEN &amp; DIAGNOSE</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Sing for 8 seconds. It hears plosives, breaths, pitch, clipping and loudness, tells you what it found, and offers a one-click fix for each.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #ffb347">COACH</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Type "coach me" and VOX ASSIST walks you through building your chain, section by section, in 8 steps.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #7b5cff">TONE &amp; ROOM CHECK</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">LISTEN also checks your tone, level, noise and room, so you know what to fix before you start mixing.</p></div>
+</div>
+<div style="margin-top: 36px"><img class="shot" src="img/site_match.webp?v=0580" alt="IW VOX LISTEN and SET: listen to your voice, then pick a style"></div>
+</section>
+
+<section id="assist" style="border-top: 1px solid #241b52; background: radial-gradient(800px 420px at 50% 0%, #1f1650 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 88px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7b5cff; letter-spacing: .12em">VOX ASSIST</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">An engineer inside the plug-in. Just type.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Tell VOX ASSIST what you want in your own words, and it turns the right knobs, builds whole chains, explains what everything does, hears your vocal and fixes problems. Every change it makes can be undone.</p>
+<div role="group" aria-label="VOX ASSIST windows" style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #7b5cff; background: #7b5cff; color: #0a081e; font: 600 14px Inter, sans-serif; cursor: pointer">Chat</button>
+
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Listen &amp; Diagnose</button>
+
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a2e78; background: #130e2c; color: #e9e6ff; font: 600 14px Inter, sans-serif; cursor: pointer">Coach</button>
+
+</div>
+<div style="margin: 22px auto 0; max-width: 900px"><img class="shot" src="img/assist_chat.webp" alt="The VOX ASSIST window: building a chain, explaining mud, adding echo to the hook and explaining the de-esser"></div>
+<p style="margin: 16px auto 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #cfcaf2">Ask in plain words. It builds the chain, explains why a vocal sounds muddy and offers a FIX IT button, changes just the Hook scene, and explains any control. LAST CHANGES lists everything it did, and UNDO takes it back.</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Change the sound</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"darker", "more air and less reverb", "punchier, then wider".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Studio words</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"glue it", "opto", "FET", "tame the low mids", "slapback", "radio ready vocal".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Exact values</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"reverb to 25%", "threshold -22", "delay 1/8 dotted", "raise the air by 2".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Build a chain</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Describe a sound and it sets the order and adds the section copies for you.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Sections &amp; scenes</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"turn off the delay", "harmony on", "more echo on the hook".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Explain anything</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"what does upward do?", "explain the de-esser", "explain this preset".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Problems, fixed</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">"why is it muddy?", "my vocal sounds thin": it explains why and offers a fix. Say "fix it".</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Listen, coach, tour</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LISTEN &amp; DIAGNOSE hears 8 seconds of your voice, COACH walks you through the chain, and "show me around" gives the tour.</p></div>
+</div>
+</div>
+<div class="buystrip"><p>IW VOX + IW FLAT for $85.99 during the launch sale. IW VOX alone $75.99.</p><a class="go" href="#pricing">See prices</a></div>
+</section>
+
+<section id="chain" style="max-width: 1080px; margin: 0 auto; padding: 72px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">YOUR CHAIN, YOUR WAY</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Put the sections in any order. Add your own.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">The chain tabs are the chain. Drag a tab to move it, click + to add another EQ, compressor, tone, FX, rack, delay or reverb anywhere you want, and save the result as your own chain.</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Drag to reorder</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Compression before EQ, tuning first, reverb before delay: drag the tabs and your voice goes through them in that order.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Add copies</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">EQ 2, Dynamics 2, Reverb 2: each copy has its own settings and can be frozen to save CPU.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Save your chain</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Store your own chains next to the 12 ready-made chain orders, and export a chain as a file to share it.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Chain Morph</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Blend smoothly from one whole chain to another.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">A chain per scene</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Verse, Hook, Bridge and Ad-Lib can each keep their own order and copies.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Keep it when you browse</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Load presets without losing your chain: ASK, KEEP MINE or STANDARD. SAFE puts everything back in order.</p></div>
+</div>
+</section>
+
+<section id="ab-mixer" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">A / B, MERGE &amp; MIXER</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Compare, blend and balance.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">A / B</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Two complete versions of your sound in one plug-in. Copy A to B, try something wild on B, and A stays safe.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Merge A and B</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Blend A with B and choose how much of each, from half and half to almost all one side, then save the merge as A or B.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Level match</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">A, B and bypass all play at the same loudness, so louder never fools your ears.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Mixer mode</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Every section side by side like a mixing desk: on/off, level, dry/wet, width, pan and solo, plus a live spectrum of the output.</p></div>
+</div>
+<div style="margin-top: 36px"><img class="shot" src="img/d_mixer.webp?v=0580" alt="IW VOX Mixer mode: every section of the chain as a channel strip with level, dry/wet, width, pan and solo, above an output spectrum"></div>
+</section>
+
+<section aria-label="Everything inside" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 3.6vw, 48px)">Everything else inside.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">8 Macros</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">SPACE, GRIT, AIR, TIGHT, WIDTH, ECHO, MOTION and LO-FI, each turning many controls at once. Choose what each one turns.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Modulation</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LFOs and envelopes with 16 shapes and 300+ motion presets, moving any setting in time with the song.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Scenes on auto</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Verse, Hook, Bridge and Ad-Lib switch by themselves, from your DAW's markers or by bars.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Song templates</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">21 packs (Trap, R&amp;B, Drill, Pop, Rock, Metal, K-Pop, Gospel, Live Show and more) set all four scenes at once.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Pitch Edit</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">See every note, drag it, draw the pitch by hand, then RENDER WAV or drag the melody as MIDI into your DAW.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Mic Modeler</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">939 real mics with measured curves, their switch settings and specs, plus a DISTANCE setting for proximity bass.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Tracking mode</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">The whole chain at near-zero delay with tuning on, so you can sing through it live.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Vocal bus</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Link IW VOX on your lead and backing vocals so they share key and tone.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">MIDI Map</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Control any knob, scene or bypass from your MIDI controller.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">History &amp; undo</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Every change, named and timed. Click any step to go back to exactly that moment.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Loudness, balance &amp; limiter</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LUFS meters, AUTO LOUD to a target, AUTO CENTER to keep the vocal balanced left and right, a true-peak limiter and a clipper for safe, loud peaks.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Solo, bypass, monitor</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Hear just one section, the dry vocal at equal loudness, or the mix in mono, mid or side.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Section presets</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">4,300+ presets for single sections, each with its own A/B, lock and dry/wet.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">13 themes</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Pick a color theme or make your own, and choose your text size.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Guided tour</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">A tour of every part of the screen the first time you open it, and any time after.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Key tools</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">DETECT KEY and AUTO KEY, 31 scales, a note map, MIDI-controlled tuning and formant shift.</p></div>
+</div>
+</section>
+
+<section aria-label="Presets" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px 88px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">690 PRESETS</p>
+<h3 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Start from a sound, not a blank page.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">191 Signature Styles named by region and sound, from Atlanta trap to Seattle grunge to Seoul pop, plus moods, hooks and ad-libs, creative and utility chains. Search them, filter by tag, or hit RANDOMIZE.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_browser.webp?v=0580" alt="The IW VOX preset browser showing the Signature Styles folder"></div>
+</section>
+
+<section id="iwflat" style="background: linear-gradient(180deg, #0a081e 0%, #0b1a2e 50%, #0a081e 100%); border-top: 1px solid #1b2f4a; border-bottom: 1px solid #1b2f4a">
+<div style="max-width: 1080px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">INCLUDED IN THE BUNDLE</p>
+<h2 style="margin: 12px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1">IW FLAT</h2>
+<p style="margin: 14px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; color: #2de2e6">Hear your mix, not your headphones.</p>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Every pair of headphones colors the sound: too much bass, a harsh peak, a dull top. Pick yours from 645 measured models and IW FLAT undoes it, so what you hear is close to what your listeners will. Put it last on your master and turn it off before you export. <a href="flat.html">More about IW FLAT</a></p>
+<div style="margin: 36px auto 0; max-width: 820px"><img class="shot" src="img/site_flat.webp" alt="IW FLAT correcting a pair of Sennheiser HD600 headphones: their curve, the correction and the flat result"></div>
+</div>
+</section>
+<section id="pricing" style="background: radial-gradient(800px 420px at 50% 0%, #2a1466 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">LAUNCH SALE</p>
+<h2 style="margin: 12px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04">Pick yours.</h2>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 620px">Launch prices run through December 31, 2026 at 11:59 PM ET. For just $10 more than IW VOX alone, the bundle adds IW FLAT. From January 1: IW VOX $115.99, the bundle $140.99, and IW FLAT on its own $29.99.</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px">
+<div style="flex: 1 1 300px; max-width: 440px; box-sizing: border-box; background: #130e2c; border: 1px solid #3a2e78; border-radius: 20px; padding: 30px 24px; display: flex; flex-direction: column">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">IW VOX</p>
+<p style="margin: 6px 0 0; color: #8d86b8; font-size: 14px">The vocal chain plug-in</p>
+<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 9vw, 56px); color: #2de2e6">$75.99</span><span style="font-size: 18px; color: #8d86b8; text-decoration: line-through">$115.99</span></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; line-height: 2; color: #e9e6ff; flex: 1">
+<li>✓ IW VOX vocal chain</li>
+<li>✓ Windows and macOS</li>
+<li>✓ VST3, CLAP and AU</li><li>✓ Pro Tools (AAX): coming soon, free update</li>
+<li>✓ 690 presets and 110 FX pad kits</li>
+</ul>
+
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksp3L3C0TjA8EOtsmg?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="margin-top: 22px; display: block; border: 1px solid #2de2e6; color: #2de2e6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px">Buy IW VOX</a>
+
+
+<a class="ctrial" href="trial.html">7-Day Free Trial</a>
+</div>
+<div style="flex: 1 1 300px; max-width: 440px; box-sizing: border-box; background: #130e2c; border: 2px solid #ff3cac; border-radius: 20px; padding: 30px 24px; display: flex; flex-direction: column; box-shadow: 0 30px 90px rgba(255,60,172,.18)">
+<p style="margin: 0 auto 14px; display: inline-block; background: #ff3cac; color: #0a081e; font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px">BEST VALUE · just $10 more</p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">IW VOX + IW FLAT</p>
+<p style="margin: 6px 0 0; color: #8d86b8; font-size: 14px">The bundle: add headphone correction</p>
+<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 9vw, 56px); color: #ff3cac">$85.99</span><span style="font-size: 18px; color: #8d86b8; text-decoration: line-through">$140.99</span></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; line-height: 2; color: #e9e6ff; flex: 1">
+<li>✓ Everything in IW VOX</li>
+<li>✓ IW FLAT headphone correction</li>
+<li>✓ 645 headphone models</li>
+<li>✓ Windows and macOS</li>
+</ul>
+
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="margin-top: 22px; display: block; background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px; border-radius: 999px">Buy the bundle</a>
+
+
+<a class="ctrial" href="trial.html">7-Day Free Trial</a>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #ffb347">IW FLAT is only available in the bundle during the launch sale.</p>
+</div>
+
+</div>
+<div class="wyg"><h3>Every license includes</h3><ul><li><strong>One-time purchase.</strong> No subscription, yours to keep.</li><li><strong>Free updates</strong>, including the Pro Tools (AAX) version when it's ready.</li><li><strong>2 computers</strong> on one license, for example a desktop and a laptop.</li><li><strong>Instant download.</strong> Your license key arrives by email.</li><li><strong>Windows &amp; macOS</strong> · VST3, AU and CLAP.</li><li><strong>Real support</strong>, answered within 1–2 business days.</li><li><strong>Try it first:</strong> 7 days free, no card needed.</li></ul></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #8d86b8">Prices in US dollars; sales tax or VAT is added at checkout where it applies. One license covers up to 2 of your computers (for example a desktop and a laptop). Secure checkout. Your license key arrives by email. Not sure yet? <a href="trial.html">Try it free for 7 days</a> first. Because you can try it first, all sales are final: see the <a href="refunds.html">refund policy</a>.</p>
+<h3 style="margin: 48px 0 0; font-family: Unbounded, sans-serif; font-size: 18px">System requirements</h3>
+<p style="margin: 12px auto 0; line-height: 1.9; color: #cfcaf2; max-width: 640px">Windows 10 or 11, 64-bit · macOS 11 Big Sur or later, Apple Silicon and Intel<br>64-bit processor · 4 GB RAM (8 GB recommended) · 300 MB free disk space<br>VST3, CLAP or AU: Ableton Live, FL Studio, Logic Pro, Cubase, Studio One, Reaper, Bitwig and more. Pro Tools (AAX): coming soon<br>Internet once to activate your license</p>
+</div>
+</section>
+
+<section aria-label="Questions" style="max-width: 820px; margin: 0 auto; padding: 72px 24px 96px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 3.6vw, 44px)">Questions</h2>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is there a free trial?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes: the full IW VOX and IW FLAT, free for 7 days, no card needed. <a href="trial.html">Download it here</a>, put IW VOX on a track, enter your email and click START FREE TRIAL. The trial needs the internet while you use it. When you buy, paste your key and everything you made stays as it is.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is IW VOX worth it?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">All-in-one vocal plug-ins often list for $150 to $300. IW VOX is $75.99 during the launch sale ($115.99 from January 1), or $85.99 with IW FLAT, as a one-time purchase with free updates. In one window you get 14 sections in the order that works, 690 full-chain presets, 7 harmony voices, 16 reverb types and VOX ASSIST. The easiest way to decide: try it free for 7 days on your own vocal, no card needed.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How does IW VOX compare with other vocal plug-ins?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Many vocal plug-ins do one job, like a tuner or a reverb, so a full chain means stacking several. Other all-in-one vocal plug-ins often list for $150 to $300, and some are sold by subscription. IW VOX puts cleanup, EQ, compression, tuning and harmony, pitch editing, effects, delay, reverb and a limiter in one window for a one-time price, and LISTEN &amp; SET sets the chain up from about 10 seconds of your voice. See <a href="compare.html">IW VOX vs other vocal plug-ins</a>.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What is a vocal chain plugin?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">A vocal chain is the set of effects a vocal goes through in a mix: cleanup, EQ, compression, de-essing, pitch correction, saturation, delay and reverb. Usually that means stacking six to ten separate plugins. IW VOX is an all-in-one vocal chain plugin: every one of those steps is inside one VST3, AU or CLAP plugin, already in the order that works, for FL Studio, Ableton Live, Logic Pro, Studio One, Cubase, Reaper and other DAWs on Windows and Mac.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does it work in my DAW?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes, if your DAW loads VST3, CLAP or AU plug-ins: Ableton Live, FL Studio, Logic Pro, Cubase, Studio One, Reaper, Bitwig and others, on Windows and macOS. Pro Tools isn't supported yet: it only loads AAX plug-ins. A Pro Tools (AAX) version is coming soon as a free update for IW VOX owners.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Can I record through it live?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. TRACKING mode runs the whole chain at near-zero delay with tuning on, so you can sing through it while you record or perform. Switch it off when you mix for the best quality.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">I'm new to mixing. Is it hard to use?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Start from one of the 690 presets, let LISTEN &amp; SET build a chain for your voice, or type "coach me" and VOX ASSIST walks you through it step by step. Hover any control and the bar at the bottom explains it.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does it replace my other vocal plug-ins?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">For most vocals, yes: cleanup, EQ, compression, de-essing, tuning, harmonies, saturation, effects, delay, reverb, width and a limiter are all inside, in one chain. You can still add other plug-ins before or after it.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Will it work for rap, singing and ad-libs?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. Each song part (Verse, Hook, Bridge, Ad-Lib) can have its own sound, and the presets cover rap, melodic, R&amp;B, pop, rock, metal, K-pop and more.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is it heavy on my CPU?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Turn off the sections you don't use, freeze section copies, and watch the CPU of every section in Settings to see where the load is.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does VOX ASSIST need the internet?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">No. VOX ASSIST, LISTEN and COACH all run inside the plug-in, offline. Your voice never leaves your computer.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How does activation work?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Enter the license key from your receipt once while online. One license covers up to 2 of your computers (for example a desktop and a laptop), and you can deactivate one to move it. A bundle key unlocks both plug-ins on each of those 2 computers. After activation IW VOX works offline; when you're online it quietly re-checks your license now and then, and only asks you to connect if it hasn't been able to for 60 days.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is tax included in the price?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">No. Prices are in US dollars, and sales tax or VAT is added at checkout where your country or state charges it. You see the exact total before you pay.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Lost your license key or receipt?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Open <a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a> and enter the email you bought with. You'll get a sign-in link by email, no password needed. There you can see your license keys, receipts and invoices any time.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Can I save and share my sounds?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. Save your own presets and chains, and export a preset, a whole chain or a pack of artist profiles as a file to send to another artist or studio.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What does IW FLAT do, and where do I put it?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">It corrects your headphones' coloring so you hear your mix more like it really is. Put it last on your master, and turn it off before you export.</p></details>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #241b52; background: #07051a">
+<div style="max-width: 620px; margin: 0 auto; padding: 34px 24px 0; text-align: center">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px; color: #e9e6ff">Stay in the loop</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #cfcaf2">IW VOX news, mixing tips and a heads-up before the launch price ends. No spam, unsubscribe anytime.</p>
+<div data-dc-mount="KitSignup" id="kit-signup-footer" style="margin-top: 14px"></div>
+</div>
+<div class="follow"><p class="fhead">Follow IW VOX</p><div class="fbtns"><a class="fbtn fig" href="https://www.instagram.com/iwvox.official/" target="_blank" rel="noopener">Follow on Instagram</a><a class="fbtn ffb" href="https://www.facebook.com/profile.php?id=61596952829192" target="_blank" rel="noopener">Follow on Facebook</a></div><p class="fsub">@iwvox.official · new sounds, vocal tips and launch news</p></div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 30px; color: #8d86b8; font-size: 14px">
+<span>© 2026 Infinity Wave Vox</span>
+<a href="https://www.threads.com/@iwvox.official" target="_blank" rel="noopener">Threads</a>
+<a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a>
+<a href="mailto:support@iwvox.com">Contact</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="refunds.html">Refunds</a>
+<a href="flat.html">IW FLAT</a>
+<a href="guide.html">Quick-start guide</a>
+<a href="install.html">Install</a>
+<a href="compare.html">IW VOX vs others</a>
+<a href="all-in-one-vocal-plugin.html">All-in-one vs plug-in stack</a>
+<a href="mix-vocals-fl-studio.html">Mix vocals in FL Studio</a>
+<a href="trial.html">Free trial</a>
+<a href="support.html">Support</a>
+<span style="flex-basis: 100%; text-align: center; font-size: 13px">Infinity Wave Vox is a DBA of Thor's Stone Global LLC.</span>
+</div>
+<p style="max-width: 900px; margin: 0 auto; padding: 0 24px 30px; font-size: 12px; line-height: 1.6; color: #8d86b8">Product names mentioned on this site, including microphone, headphone, hardware, plug-in and DAW names, are trademarks of their owners. They are used only to describe sounds and compatibility. Infinity Wave Vox is not affiliated with or endorsed by them.</p>
+</footer>
+
+<div class="mbarpad"></div>
+<div class="mbar " aria-hidden="true"><p>IW VOX + IW FLAT · $85.99</p><a class="mtrial" href="trial.html" tabindex="-1">Free trial</a><a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" tabindex="-1">Buy now</a></div>
+</div>
+</div>
+<template id="dc-tpl-Main">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #e9e6ff; background: #0a081e; min-height: 100vh; text-align: center">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(10,8,30,.92); border-bottom: 1px solid #241b52">
+<nav class="topnav" aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 26px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #e9e6ff">
+<canvas ref="{{navLogo}}" aria-hidden="true" style="width: 52px; height: 28px; display: block"></canvas>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px">IW VOX</span>
+</a>
+<a class="navlink" href="#demo" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Try it</a>
+<a class="navlink" href="#features" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Features</a>
+<a class="navlink" href="#assist" style="color: #e9e6ff; text-decoration: none; font-size: 15px">VOX ASSIST</a>
+<a class="navlink" href="flat.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">IW FLAT</a>
+<a class="navlink" href="#pricing" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Pricing</a>
+<a class="navlink" href="guide.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Guide</a>
+<a class="navlink" href="install.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Install</a>
+<a class="navlink" href="support.html" style="color: #e9e6ff; text-decoration: none; font-size: 15px">Support</a>
+<span class="navbtns">
+<a class="ntrial" href="trial.html"><span class="tlong">7-Day Free Trial</span><span class="tshort">Free trial</span></a>
+<sc-if value="{{isLaunch}}" hint-placeholder-val="{{ false }}">
+<a class="ncta" href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">{{navCta}}<span class="nprice">{{ctaPrice}}</span></a>
+</sc-if>
+<sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}">
+<a class="ncta" href="#pricing" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">See launch pricing</a>
+</sc-if>
+</span>
+<button type="button" class="burger" aria-label="{{burgerLabel}}" aria-controls="mobile-menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}">{{burgerIcon}}</button>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="mmenu" id="mobile-menu">
+<a href="#demo" onClick="{{closeMenu}}">Try it</a>
+<a href="#features" onClick="{{closeMenu}}">Features</a>
+<a href="#numbers" onClick="{{closeMenu}}">By the numbers</a>
+<a href="#assist" onClick="{{closeMenu}}">VOX ASSIST</a>
+<a href="#perform" onClick="{{closeMenu}}">Perform</a>
+<a href="flat.html" onClick="{{closeMenu}}">IW FLAT</a>
+<a href="#pricing" onClick="{{closeMenu}}">Pricing</a>
+<a href="trial.html" onClick="{{closeMenu}}">Free trial</a>
+<a href="guide.html" onClick="{{closeMenu}}">Guide</a>
+<a href="install.html" onClick="{{closeMenu}}">Install</a>
+<a href="support.html" onClick="{{closeMenu}}">Support</a>
+</div>
+</sc-if>
+</header>
+
+<section id="top" style="background: radial-gradient(900px 520px at 50% 0%, #2a1466 0%, rgba(10,8,30,0) 72%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px">
+<canvas ref="{{heroLogo}}" role="img" aria-label="The Infinity Wave logo: an infinity sign woven from glowing strands with a sound wave flowing through it" style="width: min(320px, 72vw); aspect-ratio: 2.2 / 1; display: block; margin: 0 auto 14px"></canvas>
+<p style="margin: 0 0 22px; display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; border: 1px solid #5a4318; border-radius: 999px; padding: 6px 14px">{{heroBadge}}</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(38px, 6.6vw, 92px); line-height: 1; letter-spacing: -.01em">YOUR WHOLE <span style="color: #2de2e6">VOCAL CHAIN.</span><br><span style="color: #ff3cac">ONE PLUG-IN.</span></h1>
+<div class="herobuy" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px">
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px; box-shadow: 0 10px 30px rgba(255,60,172,.35)">Buy IW VOX + IW FLAT · {{pBundle}}</a>
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksp3L3C0TjA8EOtsmg?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="border: 1px solid #2de2e6; color: #2de2e6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 15px 26px; border-radius: 999px">Buy IW VOX · {{pVox}}</a>
+<a class="trialbtn" href="trial.html" style="font-size: 17px; padding: 16px 28px"><span class="tlong">7-Day Free Trial · no card needed</span><span class="tshort">7-Day Free Trial</span></a>
+</div>
+<sc-if value="{{saleOrPre}}" hint-placeholder-val="{{ true }}"><p style="margin: 14px 0 0; font-size: 15px; color: #ffb347">Launch sale: save $55 on the bundle or $40 on IW VOX (vs. January prices). IW FLAT is just $10 more.</p></sc-if>
+<p style="margin: 8px 0 0; font-size: 14px; color: #8d86b8">One-time purchase · Windows &amp; macOS · VST3, CLAP, AU (Pro Tools AAX coming soon) · instant download and license key</p>
+<p style="margin: 22px auto 0; font-size: 20px; line-height: 1.55; color: #cfcaf2; max-width: 680px">IW VOX takes a raw vocal to a finished, mix-ready sound in one window: cleanup, EQ, compression, tuning, harmonies, effects and space, all built to work together. The all-in-one vocal chain plugin.</p>
+<div id="listen" aria-label="Hear the difference" style="margin: 30px auto 0; max-width: 620px; background: rgba(19,14,44,.92); border: 1px solid {{hb.border}}; border-radius: 20px; padding: 18px 18px 14px; text-align: left">
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #2de2e6; text-align: center">HEAR THE DIFFERENCE · SAME VOCAL, SAME LOUDNESS</p>
+<div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap">
+<sc-for list="{{hb.chips}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.accent}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 13px Inter, sans-serif; cursor: pointer">{{c.label}}</button></sc-for>
+</div>
+<div style="margin-top: 14px; display: flex; gap: 10px; align-items: center">
+<button type="button" onClick="{{hb.toggle}}" aria-label="{{hb.playAria}}" style="flex: 0 0 56px; height: 56px; border-radius: 999px; border: 0; background: {{hb.accent}}; color: #0a081e; font: 700 19px Inter, sans-serif; cursor: pointer">{{hb.playIcon}}</button>
+<div role="group" aria-label="Choose version" style="flex: 1; display: flex; background: #0a081e; border: 1px solid #3a2e78; border-radius: 999px; padding: 4px">
+<button type="button" onClick="{{hb.pickRaw}}" aria-pressed="{{hb.rawPressed}}" style="flex: 1; min-height: 46px; border-radius: 999px; border: 0; background: {{hb.rawBg}}; color: {{hb.rawFg}}; font: 600 15px Inter, sans-serif; cursor: pointer">Raw vocal</button>
+<button type="button" onClick="{{hb.pickVox}}" aria-pressed="{{hb.voxPressed}}" style="flex: 1; min-height: 46px; border-radius: 999px; border: 0; background: {{hb.voxBg}}; color: {{hb.voxFg}}; font: 600 15px Inter, sans-serif; cursor: pointer">With IW VOX</button>
+</div>
+</div>
+<div onClick="{{hb.seek}}" style="margin-top: 12px; height: 6px; background: #0a081e; border-radius: 999px; overflow: hidden; cursor: pointer"><div style="height: 100%; width: {{hb.pct}}%; background: {{hb.accent}}"></div></div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #8d86b8; text-align: center">{{hb.status}}</p>
+<p style="margin: 6px 0 0; font-size: 13px; color: #cfcaf2; text-align: center">Every clip is a real raw vocal, run through IW VOX.</p>
+</div>
+<div style="margin: 34px auto 0; max-width: 360px; position: relative">
+<video id="iwvox-ad" src="iwvox-commercial.mp4?v=058" poster="iwvox-commercial-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="IW VOX launch commercial" style="width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 22px; border: 1px solid #3a2e78; box-shadow: 0 30px 90px rgba(255,60,172,.28), 0 0 0 6px rgba(123,92,255,.12); background: #000"></video>
+<button type="button" onclick="var v=document.getElementById('iwvox-ad');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}this.textContent=v.muted?'🔊 Tap for sound':'🔇 Mute';" style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,8,30,.72); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">🔊 Tap for sound</button>
+</div>
+
+<div id="notify" style="margin: 34px auto 0; max-width: 620px; background: rgba(19,14,44,.85); border: 1px solid #3a2e78; border-radius: 20px; padding: 22px 20px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; letter-spacing: .1em">{{cdLabel}}</p>
+<div role="timer" aria-live="off" style="margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{cdParts}}" as="p" hint-placeholder-count="4">
+<div style="min-width: 76px; background: #0a081e; border: 1px solid #2a2160; border-radius: 12px; padding: 10px 6px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: #e9e6ff">{{p.v}}</p><p style="margin: 2px 0 0; font-size: 12px; color: #8d86b8">{{p.u}}</p></div>
+</sc-for>
+</div>
+<div class="co-only">
+<p style="margin: 16px 0 0; font-size: 15px; color: #cfcaf2">Checkout is opening very soon. Get an email the moment it's live, plus a heads-up before the launch price ends:</p>
+<div data-dc-mount="KitSignup" id="kit-signup" style="margin-top: 14px"></div>
+</div>
+</div>
+<p style="margin: 12px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8d86b8">VST3 · CLAP · AU · Pro Tools (AAX) coming soon · Ableton, FL Studio, Logic, Cubase and more</p>
+<div style="margin: 52px auto 0; max-width: 1040px"><img class="shot" src="img/site_tune.webp?v=0580" alt="The IW VOX window with the Tune section open: key, scale, retune speed and the live pitch display"></div>
+</div>
+</section>
+
+<section id="numbers" style="border-top: 1px solid #241b52; border-bottom: 1px solid #241b52; background: #0e0b26">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">BY THE NUMBERS</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">A whole studio rack, inside one plug-in.</h2>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">14</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">sections in one chain, in the order that works</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">16</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">reverb types: plate, hall, chamber, spring, bloom, vocal booth and more, layered up to 3 deep</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">10</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">compressor styles (VCA, FET, opto, tube and more), two in series, plus multiband and the SMOOTH resonance tamer</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">32</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">effects in the 6-slot FX rack, with 1,100+ ready rack chains</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">24</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">saturation and distortion flavors: tape, tube, console, fuzz, amp and more</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">7</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">harmony voices, plus a 4-voice doubler</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">110</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">FX pad kits in 10 categories for live performance</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">690</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">full-chain presets, including 191 Signature Styles</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">939</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">real microphones in the Mic Modeler, with measured curves</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">645</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">headphone models IW FLAT corrects</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">4</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">song-part scenes: Verse, Hook, Bridge and Ad-Lib</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">6</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">level rider modes that even out every word</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #2de2e6">4,300+</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">section presets, so every part of the chain has its own starting points</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ff3cac">21</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">song template packs: Verse, Hook, Bridge and Ad-Lib sounds in one click</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #7b5cff">31</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">scales for tuning, from major and minor to Hirajoshi, or your own</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px 18px"><p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 44px; color: #ffb347">300+</p><p style="margin: 8px 0 0; color: #cfcaf2; line-height: 1.45">motion presets for LFOs and envelopes that move any setting</p></div>
+</div>
+</div>
+</section>
+
+<section id="demo" style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">TRY IT</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Click around the plug-in.</h2>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Click the glowing buttons on the screen, the way you would in your DAW, or pick any of the 21 screens below.</p>
+<div style="margin-top: 32px; position: relative">
+<img class="shot" src="{{demoImg}}" alt="{{demoAlt}}">
+<sc-for list="{{hots}}" as="h" hint-placeholder-count="12">
+<button type="button" class="hs" aria-label="{{h.label}}" title="{{h.label}}" onClick="{{h.pick}}" style="left: {{h.l}}; top: {{h.t}}; width: {{h.w}}; height: {{h.h}}"></button>
+</sc-for>
+</div>
+<div style="margin: 22px auto 0; max-width: 760px; min-height: 96px">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px; color: #2de2e6">{{demoTitle}}</p>
+<p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #cfcaf2">{{demoText}}</p>
+</div>
+<div role="group" aria-label="Plug-in sections" style="margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="16">
+<button type="button" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<div class="buystrip" style="border-color: #ffe14d"><p><strong style="color: #ffe14d">Want it in your own DAW?</strong> Try IW VOX and IW FLAT free for 7 days on Windows or Mac. No card needed.</p><a class="go" href="trial.html" style="background: #ffe14d; color: #0a081e">Start 7-Day Free Trial</a></div>
+<div class="buystrip"><p>{{stripText}}</p><a class="go" href="{{stripHref}}">{{stripCta}}</a></div>
+</section>
+
+<section id="features" style="max-width: 1080px; margin: 0 auto; padding: 96px 24px 16px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">THE CHAIN</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Everything a vocal goes through, in the order that works.</h2>
+<p style="margin: 22px auto 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #8d86b8; max-width: 760px">cleanup › EQ › dynamics › tune + harmony › pitch edit › tone › vox arp › FX › rack › doubler › delay › reverb › imager › limiter</p>
+</section>
+
+<section aria-label="Tune and harmony" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Tune hard or keep it natural. Stack the harmonies.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">From the robotic hard-tune sound to correction nobody hears. Up to seven harmony voices, each placed left to right and front to back, plus backing-singer styles that arrange the stack for you.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_harm.webp?v=0580" alt="IW VOX Harmony section with voice settings and a 3D placement grid"></div>
+</section>
+
+<section aria-label="EQ" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">An EQ that finds the problems for you.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Twelve bands over a live spectrum. FIND RESONANCES points at the harsh spots, and match EQ shapes your vocal toward a reference track.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_eq.webp?v=0580" alt="IW VOX EQ with twelve bands over a live spectrum"></div>
+</section>
+
+<section aria-label="Dynamics" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">10 compressor styles, multiband, SMOOTH and a level rider.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Run two compressors in series, from punchy FET to smooth opto and tube glue. A multiband stage tames low-mid build-up, the rider keeps every word at the same level before anything squashes it, and the new SMOOTH resonance tamer pulls down rings, harsh spots and boom only while they stick out, with no added latency.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_dyn.webp?v=0580" alt="IW VOX Dynamics section with two compressors and the gain reduction graph"></div>
+</section>
+
+<section aria-label="Space" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">16 reverbs. Space that sits behind the vocal.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Layer up to three reverbs, from plate and hall to church, cave and a swelling bloom. Synced delays throw the last word of each line, and everything ducks out of the way while you sing.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_rev.webp?v=0580" alt="IW VOX Reverb section with layered reverbs and a decay display"></div>
+</section>
+
+<section aria-label="Pitch Edit" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Fix any note by hand. Drag the melody into your DAW.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Capture your take and Pitch Edit shows every note on a piano roll. Drag notes, draw the pitch line, mute, slice or change the volume of a single word, then RENDER WAV or DRAG MIDI to take the result, or your melody as MIDI, straight into your song.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/d_pitch.webp?v=0580" alt="IW VOX Pitch Edit: captured notes on a piano roll with the editing tools above"></div>
+</section>
+
+<section aria-label="FX Rack" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h3 style="margin: 0 auto; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">32 effects in a 6-slot rack. 1,100+ ready chains.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Stack pitch shifters, distortion, filters, comb filters, tremolo, stutter, tape stop, granular, vocoder, hyper multiband and more, in any order. Each slot has 6 knobs and its own presets, and the rack activity view shows how hard each one is working.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/d_rack.webp?v=0580" alt="IW VOX FX Rack with a pitch shifter, phase distortion and ladder filter loaded, and the rack activity meters below"></div>
+</section>
+
+<section id="perform" style="margin-top: 56px; border-top: 1px solid #241b52; background: radial-gradient(800px 420px at 50% 0%, #241552 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 88px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ffb347; letter-spacing: .12em">PERFORM MODE</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Play your vocal like an instrument.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Drag the MORPH pad to blend your Verse, Hook, Bridge and Ad-Lib sounds, and fire FX pads in time with the song: throws, washes, stutters, tape stops, filter sweeps, phone voice, octave drops. 110 pad kits in 10 categories, and all of it automates in your DAW.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_perform.webp?v=0580" alt="IW VOX Perform mode: the MORPH pad between four scenes and eight FX pads"></div>
+</div>
+</section>
+
+<section id="listen-coach" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">LISTEN &amp; COACH</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">It hears your voice and helps you mix it.</h2>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #2de2e6">LISTEN &amp; SET</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Sing about 10 seconds and pick a style (trap, R&amp;B, rock, K-pop and more). IW VOX hears your voice, your mic and your room, then sets the chain up for them.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #ff3cac">LISTEN &amp; DIAGNOSE</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Sing for 8 seconds. It hears plosives, breaths, pitch, clipping and loudness, tells you what it found, and offers a one-click fix for each.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #ffb347">COACH</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">Type "coach me" and VOX ASSIST walks you through building your chain, section by section, in 8 steps.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 26px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; color: #7b5cff">TONE &amp; ROOM CHECK</h3><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.55">LISTEN also checks your tone, level, noise and room, so you know what to fix before you start mixing.</p></div>
+</div>
+<div style="margin-top: 36px"><img class="shot" src="img/site_match.webp?v=0580" alt="IW VOX LISTEN and SET: listen to your voice, then pick a style"></div>
+</section>
+
+<section id="assist" style="border-top: 1px solid #241b52; background: radial-gradient(800px 420px at 50% 0%, #1f1650 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 88px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7b5cff; letter-spacing: .12em">VOX ASSIST</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">An engineer inside the plug-in. Just type.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Tell VOX ASSIST what you want in your own words, and it turns the right knobs, builds whole chains, explains what everything does, hears your vocal and fixes problems. Every change it makes can be undone.</p>
+<div role="group" aria-label="VOX ASSIST windows" style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{aChips}}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{c.pick}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: 600 14px Inter, sans-serif; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="margin: 22px auto 0; max-width: 900px"><img class="shot" src="{{aImg}}" alt="{{aAlt}}"></div>
+<p style="margin: 16px auto 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #cfcaf2">{{aText}}</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Change the sound</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;darker&quot;, &quot;more air and less reverb&quot;, &quot;punchier, then wider&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Studio words</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;glue it&quot;, &quot;opto&quot;, &quot;FET&quot;, &quot;tame the low mids&quot;, &quot;slapback&quot;, &quot;radio ready vocal&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Exact values</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;reverb to 25%&quot;, &quot;threshold -22&quot;, &quot;delay 1/8 dotted&quot;, &quot;raise the air by 2&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Build a chain</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Describe a sound and it sets the order and adds the section copies for you.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Sections &amp; scenes</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;turn off the delay&quot;, &quot;harmony on&quot;, &quot;more echo on the hook&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Explain anything</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;what does upward do?&quot;, &quot;explain the de-esser&quot;, &quot;explain this preset&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Problems, fixed</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">&quot;why is it muddy?&quot;, &quot;my vocal sounds thin&quot;: it explains why and offers a fix. Say &quot;fix it&quot;.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Listen, coach, tour</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LISTEN &amp; DIAGNOSE hears 8 seconds of your voice, COACH walks you through the chain, and &quot;show me around&quot; gives the tour.</p></div>
+</div>
+</div>
+<div class="buystrip"><p>{{stripText}}</p><a class="go" href="{{stripHref}}">{{stripCta}}</a></div>
+</section>
+
+<section id="chain" style="max-width: 1080px; margin: 0 auto; padding: 72px 24px 56px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">YOUR CHAIN, YOUR WAY</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Put the sections in any order. Add your own.</h2>
+<p style="margin: 20px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">The chain tabs are the chain. Drag a tab to move it, click + to add another EQ, compressor, tone, FX, rack, delay or reverb anywhere you want, and save the result as your own chain.</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Drag to reorder</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Compression before EQ, tuning first, reverb before delay: drag the tabs and your voice goes through them in that order.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Add copies</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">EQ 2, Dynamics 2, Reverb 2: each copy has its own settings and can be frozen to save CPU.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Save your chain</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Store your own chains next to the 12 ready-made chain orders, and export a chain as a file to share it.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Chain Morph</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Blend smoothly from one whole chain to another.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">A chain per scene</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Verse, Hook, Bridge and Ad-Lib can each keep their own order and copies.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Keep it when you browse</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Load presets without losing your chain: ASK, KEEP MINE or STANDARD. SAFE puts everything back in order.</p></div>
+</div>
+</section>
+
+<section id="ab-mixer" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">A / B, MERGE &amp; MIXER</p>
+<h2 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04; max-width: 900px">Compare, blend and balance.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">A / B</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Two complete versions of your sound in one plug-in. Copy A to B, try something wild on B, and A stays safe.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Merge A and B</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Blend A with B and choose how much of each, from half and half to almost all one side, then save the merge as A or B.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Level match</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">A, B and bypass all play at the same loudness, so louder never fools your ears.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Mixer mode</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Every section side by side like a mixing desk: on/off, level, dry/wet, width, pan and solo, plus a live spectrum of the output.</p></div>
+</div>
+<div style="margin-top: 36px"><img class="shot" src="img/d_mixer.webp?v=0580" alt="IW VOX Mixer mode: every section of the chain as a channel strip with level, dry/wet, width, pan and solo, above an output spectrum"></div>
+</section>
+
+<section aria-label="Everything inside" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 3.6vw, 48px)">Everything else inside.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">8 Macros</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">SPACE, GRIT, AIR, TIGHT, WIDTH, ECHO, MOTION and LO-FI, each turning many controls at once. Choose what each one turns.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Modulation</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LFOs and envelopes with 16 shapes and 300+ motion presets, moving any setting in time with the song.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Scenes on auto</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Verse, Hook, Bridge and Ad-Lib switch by themselves, from your DAW's markers or by bars.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Song templates</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">21 packs (Trap, R&amp;B, Drill, Pop, Rock, Metal, K-Pop, Gospel, Live Show and more) set all four scenes at once.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Pitch Edit</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">See every note, drag it, draw the pitch by hand, then RENDER WAV or drag the melody as MIDI into your DAW.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">Mic Modeler</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">939 real mics with measured curves, their switch settings and specs, plus a DISTANCE setting for proximity bass.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Tracking mode</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">The whole chain at near-zero delay with tuning on, so you can sing through it live.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Vocal bus</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Link IW VOX on your lead and backing vocals so they share key and tone.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">MIDI Map</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Control any knob, scene or bypass from your MIDI controller.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">History &amp; undo</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Every change, named and timed. Click any step to go back to exactly that moment.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Loudness, balance &amp; limiter</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">LUFS meters, AUTO LOUD to a target, AUTO CENTER to keep the vocal balanced left and right, a true-peak limiter and a clipper for safe, loud peaks.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Solo, bypass, monitor</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Hear just one section, the dry vocal at equal loudness, or the mix in mono, mid or side.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #2de2e6">Section presets</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">4,300+ presets for single sections, each with its own A/B, lock and dry/wet.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ff3cac">13 themes</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">Pick a color theme or make your own, and choose your text size.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #7b5cff">Guided tour</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">A tour of every part of the screen the first time you open it, and any time after.</p></div>
+<div style="background: #130e2c; border: 1px solid #2a2160; border-radius: 16px; padding: 24px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 17px; color: #ffb347">Key tools</h3><p style="margin: 10px 0 0; color: #cfcaf2; line-height: 1.55">DETECT KEY and AUTO KEY, 31 scales, a note map, MIDI-controlled tuning and formant shift.</p></div>
+</div>
+</section>
+
+<section aria-label="Presets" style="max-width: 1080px; margin: 0 auto; padding: 56px 24px 88px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">690 PRESETS</p>
+<h3 style="margin: 12px auto 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 760px">Start from a sound, not a blank page.</h3>
+<p style="margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">191 Signature Styles named by region and sound, from Atlanta trap to Seattle grunge to Seoul pop, plus moods, hooks and ad-libs, creative and utility chains. Search them, filter by tag, or hit RANDOMIZE.</p>
+<div style="margin-top: 36px"><img class="shot" src="img/site_browser.webp?v=0580" alt="The IW VOX preset browser showing the Signature Styles folder"></div>
+</section>
+
+<section id="iwflat" style="background: linear-gradient(180deg, #0a081e 0%, #0b1a2e 50%, #0a081e 100%); border-top: 1px solid #1b2f4a; border-bottom: 1px solid #1b2f4a">
+<div style="max-width: 1080px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2de2e6; letter-spacing: .12em">INCLUDED IN THE BUNDLE</p>
+<h2 style="margin: 12px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 1">IW FLAT</h2>
+<p style="margin: 14px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; color: #2de2e6">Hear your mix, not your headphones.</p>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 720px">Every pair of headphones colors the sound: too much bass, a harsh peak, a dull top. Pick yours from 645 measured models and IW FLAT undoes it, so what you hear is close to what your listeners will. Put it last on your master and turn it off before you export. <a href="flat.html">More about IW FLAT</a></p>
+<div style="margin: 36px auto 0; max-width: 820px"><img class="shot" src="img/site_flat.webp" alt="IW FLAT correcting a pair of Sennheiser HD600 headphones: their curve, the correction and the flat result"></div>
+</div>
+</section>
+<section id="pricing" style="background: radial-gradient(800px 420px at 50% 0%, #2a1466 0%, rgba(10,8,30,0) 75%)">
+<div style="max-width: 1080px; margin: 0 auto; padding: 96px 24px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #ff3cac; letter-spacing: .12em">{{priceEyebrow}}</p>
+<h2 style="margin: 12px 0 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.04">Pick yours.</h2>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #cfcaf2; max-width: 620px">{{priceIntro}}</p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 20px">
+<div style="flex: 1 1 300px; max-width: 440px; box-sizing: border-box; background: #130e2c; border: 1px solid #3a2e78; border-radius: 20px; padding: 30px 24px; display: flex; flex-direction: column">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">IW VOX</p>
+<p style="margin: 6px 0 0; color: #8d86b8; font-size: 14px">The vocal chain plug-in</p>
+<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 9vw, 56px); color: #2de2e6">{{pVox}}</span><sc-if value="{{saleOrPre}}" hint-placeholder-val="{{ true }}"><span style="font-size: 18px; color: #8d86b8; text-decoration: line-through">$115.99</span></sc-if></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; line-height: 2; color: #e9e6ff; flex: 1">
+<li>✓ IW VOX vocal chain</li>
+<li>✓ Windows and macOS</li>
+<li>✓ VST3, CLAP and AU</li><li>✓ Pro Tools (AAX): coming soon, free update</li>
+<li>✓ 690 presets and 110 FX pad kits</li>
+</ul>
+<sc-if value="{{isLaunch}}" hint-placeholder-val="{{ false }}">
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksp3L3C0TjA8EOtsmg?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="margin-top: 22px; display: block; border: 1px solid #2de2e6; color: #2de2e6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px">Buy IW VOX</a>
+</sc-if>
+<sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}">
+<p style="margin-top: 22px; display: block; margin-bottom: 0; text-align: center; opacity: .75; cursor: default; border: 1px solid #2de2e6; color: #2de2e6; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px">Buy now opens December 3</p>
+</sc-if>
+<a class="ctrial" href="trial.html">7-Day Free Trial</a>
+</div>
+<div style="flex: 1 1 300px; max-width: 440px; box-sizing: border-box; background: #130e2c; border: 2px solid #ff3cac; border-radius: 20px; padding: 30px 24px; display: flex; flex-direction: column; box-shadow: 0 30px 90px rgba(255,60,172,.18)">
+<p style="margin: 0 auto 14px; display: inline-block; background: #ff3cac; color: #0a081e; font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px">{{bundleBadge}}</p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">IW VOX + IW FLAT</p>
+<p style="margin: 6px 0 0; color: #8d86b8; font-size: 14px">The bundle: add headphone correction</p>
+<p style="margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 9vw, 56px); color: #ff3cac">{{pBundle}}</span><sc-if value="{{saleOrPre}}" hint-placeholder-val="{{ true }}"><span style="font-size: 18px; color: #8d86b8; text-decoration: line-through">$140.99</span></sc-if></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; line-height: 2; color: #e9e6ff; flex: 1">
+<li>✓ Everything in IW VOX</li>
+<li>✓ IW FLAT headphone correction</li>
+<li>✓ 645 headphone models</li>
+<li>✓ Windows and macOS</li>
+</ul>
+<sc-if value="{{isLaunch}}" hint-placeholder-val="{{ false }}">
+<a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="margin-top: 22px; display: block; background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px; border-radius: 999px">Buy the bundle</a>
+</sc-if>
+<sc-if value="{{isPre}}" hint-placeholder-val="{{ true }}">
+<p style="margin-top: 22px; display: block; margin-bottom: 0; text-align: center; opacity: .75; cursor: default; background: #ff3cac; color: #0a081e; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px; border-radius: 999px">Buy now opens December 3</p>
+</sc-if>
+<a class="ctrial" href="trial.html">7-Day Free Trial</a>
+<sc-if value="{{saleOrPre}}" hint-placeholder-val="{{ true }}"><p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #ffb347">IW FLAT is only available in the bundle during the launch sale.</p></sc-if>
+</div>
+<sc-if value="{{afterSale}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 300px; max-width: 440px; box-sizing: border-box; background: #130e2c; border: 1px solid #3a2e78; border-radius: 20px; padding: 30px 24px; display: flex; flex-direction: column">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">IW FLAT</p>
+<p style="margin: 6px 0 0; color: #8d86b8; font-size: 14px">Headphone correction on its own</p>
+<p style="margin: 18px 0 0"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 9vw, 56px); color: #7b5cff">$29.99</span></p>
+<ul style="margin: 18px 0 0; padding: 0; list-style: none; line-height: 2; color: #e9e6ff; flex: 1">
+<li>✓ 645 headphone models</li>
+<li>✓ Windows and macOS</li>
+</ul>
+<a href="https://checkout.dodopayments.com/buy/pdt_0NsksoK8HvnMyWl2Xosk5?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" style="margin-top: 22px; display: block; border: 1px solid #7b5cff; color: #b9a8ff; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px">Buy IW FLAT</a>
+<a class="ctrial" href="trial.html">7-Day Free Trial</a>
+</div>
+</sc-if>
+</div>
+<div class="wyg"><h3>Every license includes</h3><ul><li><strong>One-time purchase.</strong> No subscription, yours to keep.</li><li><strong>Free updates</strong>, including the Pro Tools (AAX) version when it's ready.</li><li><strong>2 computers</strong> on one license, for example a desktop and a laptop.</li><li><strong>Instant download.</strong> Your license key arrives by email.</li><li><strong>Windows &amp; macOS</strong> · VST3, AU and CLAP.</li><li><strong>Real support</strong>, answered within 1–2 business days.</li><li><strong>Try it first:</strong> 7 days free, no card needed.</li></ul></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #8d86b8">Prices in US dollars; sales tax or VAT is added at checkout where it applies. One license covers up to 2 of your computers (for example a desktop and a laptop). Secure checkout. Your license key arrives by email. Not sure yet? <a href="trial.html">Try it free for 7 days</a> first. Because you can try it first, all sales are final: see the <a href="refunds.html">refund policy</a>.</p>
+<h3 style="margin: 48px 0 0; font-family: Unbounded, sans-serif; font-size: 18px">System requirements</h3>
+<p style="margin: 12px auto 0; line-height: 1.9; color: #cfcaf2; max-width: 640px">Windows 10 or 11, 64-bit · macOS 11 Big Sur or later, Apple Silicon and Intel<br>64-bit processor · 4 GB RAM (8 GB recommended) · 300 MB free disk space<br>VST3, CLAP or AU: Ableton Live, FL Studio, Logic Pro, Cubase, Studio One, Reaper, Bitwig and more. Pro Tools (AAX): coming soon<br>Internet once to activate your license</p>
+</div>
+</section>
+
+<section aria-label="Questions" style="max-width: 820px; margin: 0 auto; padding: 72px 24px 96px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 3.6vw, 44px)">Questions</h2>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px; text-align: left">
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is there a free trial?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes: the full IW VOX and IW FLAT, free for 7 days, no card needed. <a href="trial.html">Download it here</a>, put IW VOX on a track, enter your email and click START FREE TRIAL. The trial needs the internet while you use it. When you buy, paste your key and everything you made stays as it is.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is IW VOX worth it?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">All-in-one vocal plug-ins often list for $150 to $300. IW VOX is $75.99 during the launch sale ($115.99 from January 1), or $85.99 with IW FLAT, as a one-time purchase with free updates. In one window you get 14 sections in the order that works, 690 full-chain presets, 7 harmony voices, 16 reverb types and VOX ASSIST. The easiest way to decide: try it free for 7 days on your own vocal, no card needed.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How does IW VOX compare with other vocal plug-ins?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Many vocal plug-ins do one job, like a tuner or a reverb, so a full chain means stacking several. Other all-in-one vocal plug-ins often list for $150 to $300, and some are sold by subscription. IW VOX puts cleanup, EQ, compression, tuning and harmony, pitch editing, effects, delay, reverb and a limiter in one window for a one-time price, and LISTEN &amp; SET sets the chain up from about 10 seconds of your voice. See <a href="compare.html">IW VOX vs other vocal plug-ins</a>.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What is a vocal chain plugin?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">A vocal chain is the set of effects a vocal goes through in a mix: cleanup, EQ, compression, de-essing, pitch correction, saturation, delay and reverb. Usually that means stacking six to ten separate plugins. IW VOX is an all-in-one vocal chain plugin: every one of those steps is inside one VST3, AU or CLAP plugin, already in the order that works, for FL Studio, Ableton Live, Logic Pro, Studio One, Cubase, Reaper and other DAWs on Windows and Mac.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does it work in my DAW?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes, if your DAW loads VST3, CLAP or AU plug-ins: Ableton Live, FL Studio, Logic Pro, Cubase, Studio One, Reaper, Bitwig and others, on Windows and macOS. Pro Tools isn&#39;t supported yet: it only loads AAX plug-ins. A Pro Tools (AAX) version is coming soon as a free update for IW VOX owners.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Can I record through it live?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. TRACKING mode runs the whole chain at near-zero delay with tuning on, so you can sing through it while you record or perform. Switch it off when you mix for the best quality.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">I'm new to mixing. Is it hard to use?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Start from one of the 690 presets, let LISTEN &amp; SET build a chain for your voice, or type "coach me" and VOX ASSIST walks you through it step by step. Hover any control and the bar at the bottom explains it.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does it replace my other vocal plug-ins?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">For most vocals, yes: cleanup, EQ, compression, de-essing, tuning, harmonies, saturation, effects, delay, reverb, width and a limiter are all inside, in one chain. You can still add other plug-ins before or after it.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Will it work for rap, singing and ad-libs?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. Each song part (Verse, Hook, Bridge, Ad-Lib) can have its own sound, and the presets cover rap, melodic, R&amp;B, pop, rock, metal, K-pop and more.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is it heavy on my CPU?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Turn off the sections you don't use, freeze section copies, and watch the CPU of every section in Settings to see where the load is.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Does VOX ASSIST need the internet?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">No. VOX ASSIST, LISTEN and COACH all run inside the plug-in, offline. Your voice never leaves your computer.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">How does activation work?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Enter the license key from your receipt once while online. One license covers up to 2 of your computers (for example a desktop and a laptop), and you can deactivate one to move it. A bundle key unlocks both plug-ins on each of those 2 computers. After activation IW VOX works offline; when you&#39;re online it quietly re-checks your license now and then, and only asks you to connect if it hasn&#39;t been able to for 60 days.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Is tax included in the price?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">No. Prices are in US dollars, and sales tax or VAT is added at checkout where your country or state charges it. You see the exact total before you pay.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Lost your license key or receipt?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Open <a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a> and enter the email you bought with. You&#39;ll get a sign-in link by email, no password needed. There you can see your license keys, receipts and invoices any time.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Can I save and share my sounds?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">Yes. Save your own presets and chains, and export a preset, a whole chain or a pack of artist profiles as a file to send to another artist or studio.</p></details>
+<details style="background: #130e2c; border: 1px solid #2a2160; border-radius: 14px; padding: 18px 22px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What does IW FLAT do, and where do I put it?</summary><p style="margin: 12px 0 0; color: #cfcaf2; line-height: 1.6">It corrects your headphones' coloring so you hear your mix more like it really is. Put it last on your master, and turn it off before you export.</p></details>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #241b52; background: #07051a">
+<div style="max-width: 620px; margin: 0 auto; padding: 34px 24px 0; text-align: center">
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px; color: #e9e6ff">Stay in the loop</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #cfcaf2">IW VOX news, mixing tips and a heads-up before the launch price ends. No spam, unsubscribe anytime.</p>
+<div data-dc-mount="KitSignup" id="kit-signup-footer" style="margin-top: 14px"></div>
+</div>
+<div class="follow"><p class="fhead">Follow IW VOX</p><div class="fbtns"><a class="fbtn fig" href="https://www.instagram.com/iwvox.official/" target="_blank" rel="noopener">Follow on Instagram</a><a class="fbtn ffb" href="https://www.facebook.com/profile.php?id=61596952829192" target="_blank" rel="noopener">Follow on Facebook</a></div><p class="fsub">@iwvox.official · new sounds, vocal tips and launch news</p></div>
+<div style="max-width: 1080px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 30px; color: #8d86b8; font-size: 14px">
+<span>© 2026 Infinity Wave Vox</span>
+<a href="https://www.threads.com/@iwvox.official" target="_blank" rel="noopener">Threads</a>
+<a href="https://customer.dodopayments.com/login/bus_0NsgGbzcCndFDpUBgrZ5j" target="_blank" rel="noopener">My purchases (keys &amp; downloads)</a>
+<a href="mailto:support@iwvox.com">Contact</a>
+<a href="terms.html">Terms</a>
+<a href="privacy.html">Privacy</a>
+<a href="refunds.html">Refunds</a>
+<a href="flat.html">IW FLAT</a>
+<a href="guide.html">Quick-start guide</a>
+<a href="install.html">Install</a>
+<a href="compare.html">IW VOX vs others</a>
+<a href="all-in-one-vocal-plugin.html">All-in-one vs plug-in stack</a>
+<a href="mix-vocals-fl-studio.html">Mix vocals in FL Studio</a>
+<a href="trial.html">Free trial</a>
+<a href="support.html">Support</a>
+<span style="flex-basis: 100%; text-align: center; font-size: 13px">Infinity Wave Vox is a DBA of Thor's Stone Global LLC.</span>
+</div>
+<p style="max-width: 900px; margin: 0 auto; padding: 0 24px 30px; font-size: 12px; line-height: 1.6; color: #8d86b8">Product names mentioned on this site, including microphone, headphone, hardware, plug-in and DAW names, are trademarks of their owners. They are used only to describe sounds and compatibility. Infinity Wave Vox is not affiliated with or endorsed by them.</p>
+</footer>
+
+<div class="mbarpad"></div>
+<div class="mbar {{barClass}}" aria-hidden="{{barHidden}}"><p>{{barText}}</p><a class="mtrial" href="trial.html" tabindex="{{barTab}}">Free trial</a><a href="https://checkout.dodopayments.com/buy/pdt_0Nsksol3rLGKsDzgufLgF?quantity=1&amp;redirect_url=https%3A%2F%2Fiwvox.com%2Fthank-you" tabindex="{{barTab}}">{{barCta}}</a></div>
+</div>
+</template>
+<script src="dc-lite.js?v=34"></script>
+<script>
+DCLite.define("Main", function (DCLogic) {
+
+// the Infinity Wave logo, as drawn in the plug-in: an infinity sign woven from 7 glowing strands
+// with a sound wave flowing around the loops
+const LOGO_COLS = [[45, 226, 230], [123, 92, 255], [255, 60, 172]];
+function drawLogo(ctx, w, h, time) {
+  const TAU = Math.PI * 2, N = 160, STRANDS = 7;
+  const s = Math.min(w * 0.36, h * 0.8), cx = w / 2, cy = h / 2, lw = Math.max(1, s / 34);
+  const lem = (t, sc) => { const d = 1 + Math.sin(t) ** 2; return [sc * Math.cos(t) / d, sc * Math.sin(t) * Math.cos(t) / d]; };
+  const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) { const p = lem(i / N * TAU, s); i ? ctx.lineTo(cx + p[0], cy + p[1]) : ctx.moveTo(cx + p[0], cy + p[1]); }
+  ctx.strokeStyle = 'rgba(123,92,255,0.14)'; ctx.lineWidth = lw * 7; ctx.stroke();
+  for (let k = 0; k < STRANDS; k++) {
+    const u = k / (STRANDS - 1), sc = s * (0.84 + 0.32 * u), ph = u * 2.1 + time * (0.6 + 0.25 * u);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const t = i / N * TAU, p = lem(t, sc), q = lem(t + 0.01, sc);
+      let tx = q[0] - p[0], ty = q[1] - p[1]; const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
+      const env = Math.abs(Math.cos(t)) ** 1.5;
+      const wave = Math.sin(t * 6 + ph) * (0.6 + 0.4 * Math.sin(t * 3 - ph * 0.5));
+      const x = cx + p[0] - ty * wave * env * s * 0.15, y = cy + p[1] + tx * wave * env * s * 0.15;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    const c = u < 0.5 ? mix(LOGO_COLS[0], LOGO_COLS[1], u * 2) : mix(LOGO_COLS[1], LOGO_COLS[2], (u - 0.5) * 2);
+    ctx.strokeStyle = 'rgba(' + c.join(',') + ',0.84)'; ctx.lineWidth = lw * (k === 3 ? 1.6 : 1); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(45,226,230,0.24)'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.11, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgb(255,235,255)'; ctx.beginPath(); ctx.arc(cx, cy, s * 0.05, 0, TAU); ctx.fill();
+}
+function logoRef(holder, key) {
+  return (el) => {
+    const prev = holder[key];
+    if (prev && prev.raf) cancelAnimationFrame(prev.raf);
+    holder[key] = null;
+    if (!el) return;
+    const st = { raf: 0 };
+    holder[key] = st;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frame = (ms) => {
+      const dpr = window.devicePixelRatio || 1, w = el.clientWidth, h = el.clientHeight;
+      if (w && h) {
+        if (el.width !== Math.round(w * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(h * dpr); }
+        const ctx = el.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawLogo(ctx, w, h, still ? 1.5 : ms / 1000);
+      }
+      if (!still) st.raf = requestAnimationFrame(frame);
+    };
+    st.raf = requestAnimationFrame(frame);
+  };
+}
+const B = (id) => '/_blob/' + id;
+const VIEWS = {
+  tune: { label: 'Tune', img: 'img/site_tune.webp?v=0580', title: 'TUNE', text: 'Pick the key and scale, then set how hard the tuning grabs: fast for the robotic sound, slow and human for correction nobody hears. The piano shows which notes it snaps to, and the graph shows what you sang and what comes out.' },
+  harmony: { label: 'Harmony', img: 'img/site_harm.webp?v=0580', title: 'HARMONY', text: 'Up to seven harmony voices that follow your key. Drag each dot to place a voice left, right, in front or behind you, or pick a backing-singer style to arrange the stack for you.' },
+  cleanup: { label: 'Cleanup', img: 'img/d_cleanup.webp?v=0580', title: 'CLEANUP', text: 'First in the chain: rumble, hum, plosives and clicks come out, a gate keeps the gaps quiet, and NOISE REMOVER takes steady fan or room noise off the recording.' },
+  eq: { label: 'EQ', img: 'img/site_eq.webp?v=0580', title: 'EQ', text: 'Twelve bands over a live spectrum of your voice. FIND RESONANCES points at the harsh spots, and match EQ shapes your vocal toward a reference.' },
+  dyn: { label: 'Dynamics', img: 'img/site_dyn.webp?v=0580', title: 'DYNAMICS', text: 'Two compressors in series from 10 styles, a multiband stage, the SMOOTH resonance tamer and a level rider with 6 modes, with a live graph of what each one is doing.' },
+  tone: { label: 'Tone', img: 'img/d_tone.webp?v=0580', title: 'TONE', text: 'Saturation for warmth and presence: tape, tube, console and more, with a band view so you can color just the part of the voice you want.' },
+  pitch: { label: 'Pitch Edit', img: 'img/d_pitch.webp?v=0580', title: 'PITCH EDIT', text: 'Capture your take and see every note. Drag a note up or down, draw the pitch by hand, fix one word without touching the rest, then RENDER WAV or DRAG MIDI straight into your DAW.' },
+  voxarp: { label: 'Vox Arp', img: 'img/d_voxarp.webp?v=0580', title: 'VOX ARP', text: 'Plays your voice as an arpeggio in time with the song, from MIDI, a chord you pick, or chords built on the note you sing.' },
+  fx: { label: 'FX', img: 'img/d_fx.webp?v=0580', title: 'FX', text: 'Distortion, chorus, phaser, lo-fi and modulation, with 16 LFO shapes to move any setting in time with the beat.' },
+  rack: { label: 'FX Rack', img: 'img/d_rack.webp?v=0580', title: 'FX RACK', text: 'Six slots and 32 effects: pitch shifter, phase distortion, ladder filter, comb filter, tremolo, stutter, tape stop, granular, vocoder and more. Each slot has its own presets, and 1,100+ ready rack chains load all six at once. This one is Dark Villain Rig.' },
+  doubler: { label: 'Doubler', img: 'img/d_doubler.webp?v=0580', title: 'DOUBLER', text: 'Up to four double voices, each with its own pan, delay, detune and character, placed around you in 3D for a wide, stacked sound.' },
+  delay: { label: 'Delay', img: 'img/d_delay.webp?v=0580', title: 'DELAY', text: 'Echoes synced to your song, a tap view of every repeat, and AUTO THROW that sends just the last word of each line to the delay.' },
+  rev: { label: 'Reverb', img: 'img/site_rev.webp?v=0580', title: 'REVERB', text: '16 reverb types layered up to three deep, ducking out of the way while you sing and blooming in the gaps.' },
+  imager: { label: 'Imager', img: 'img/d_imager.webp?v=0580', title: 'IMAGER', text: 'Width by frequency: keep the low end centered and solid while the top opens up wide.' },
+  mic: { label: 'Mic Modeler', img: 'img/site_mic.webp?v=0580', title: 'MIC MODELER', overlay: [618, 87, 58, 24], text: 'Search the mic you recorded with and the mic you want to sound like, from 939 real mics with measured curves.' },
+  perform: { label: 'Perform', img: 'img/site_perform.webp?v=0580', title: 'PERFORM', overlay: [840, 124, 75, 26], text: 'Drag the MORPH pad to blend your Verse, Hook, Bridge and Ad-Lib sounds, and fire FX pads in time with the song.' },
+  match: { label: 'Listen & Set', img: 'img/site_match.webp?v=0580', title: 'LISTEN & SET', overlay: [840, 87, 75, 26], text: 'Sing about 10 seconds and pick a style. IW VOX hears your voice, your mic and your room, then sets the chain up for them.' },
+  mixer: { label: 'Mixer', img: 'img/d_mixer.webp?v=0580', title: 'MIXER', overlay: [840, 87, 75, 26], text: 'Every section side by side like a mixing desk: on/off, level, dry/wet, width, pan and solo, with a live spectrum of the output. Drag a name to move a section in the chain.' },
+  templates: { label: 'Templates', img: 'img/d_templates.webp?v=0580', title: 'TEMPLATES', overlay: [549, 223, 68, 24], text: '21 song packs that set your Verse, Hook, Bridge and Ad-Lib sounds in one click, from Trap and Drill to Gospel, Metal and K-Pop.' },
+  assist: { label: 'VOX ASSIST', img: 'img/assist_full.webp?v=0580', title: 'VOX ASSIST', overlay: [840, 87, 75, 26], text: 'Type what you want in plain words. It builds chains, explains any control, hears your vocal with LISTEN and walks you through a chain with COACH, all offline.' },
+  browser: { label: 'Presets', img: 'img/site_browser.webp?v=0580', title: 'PRESETS', overlay: [840, 87, 75, 26], text: '690 full-chain presets in folders, with search, tags and RANDOMIZE. The Signature Styles are named by region and sound.' },
+};
+const ORDER = ['tune', 'harmony', 'pitch', 'cleanup', 'eq', 'dyn', 'tone', 'voxarp', 'fx', 'rack', 'doubler', 'delay', 'rev', 'imager', 'assist', 'mic', 'mixer', 'templates', 'perform', 'match', 'browser'];
+// the plug-in's own buttons, in screenshot pixels (1116 x 860)
+const MAIN_HOTS = [
+  ['cleanup', 146, 255, 54, 26], ['eq', 205, 255, 50, 26], ['dyn', 260, 255, 52, 26], ['tune', 316, 255, 48, 26],
+  ['harmony', 370, 255, 52, 26], ['pitch', 426, 255, 50, 26], ['tone', 480, 255, 50, 26], ['voxarp', 535, 255, 50, 26], ['fx', 590, 255, 50, 26], ['rack', 645, 255, 50, 26],
+  ['doubler', 700, 255, 50, 26], ['delay', 755, 255, 50, 26], ['rev', 810, 255, 50, 26], ['imager', 865, 255, 47, 26],
+  ['mic', 22, 222, 88, 24], ['perform', 623, 223, 57, 24], ['match', 688, 223, 52, 24], ['browser', 370, 24, 197, 32], ['mixer', 763, 223, 77, 24], ['templates', 549, 223, 68, 24], ['assist', 448, 93, 106, 15],
+];
+const AVIEWS = [
+  { label: 'Chat', img: 'img/assist_chat.webp', alt: 'The VOX ASSIST window: building a chain, explaining mud, adding echo to the hook and explaining the de-esser', text: 'Ask in plain words. It builds the chain, explains why a vocal sounds muddy and offers a FIX IT button, changes just the Hook scene, and explains any control. LAST CHANGES lists everything it did, and UNDO takes it back.' },
+  { label: 'Listen & Diagnose', img: 'img/assist_listen.webp', alt: 'VOX ASSIST after LISTEN: what it heard in 8 seconds of singing and what it would set', text: 'Press LISTEN and sing for 8 seconds. It reports your level, plosives, breaths, pitch and loudness, then lists exactly what it would set for your voice. One FIX IT applies it all.' },
+  { label: 'Coach', img: 'img/assist_coach.webp', alt: 'VOX ASSIST coaching, step 1 of 8: your voice and your level', text: 'COACH ME walks you through building a chain in 8 steps, starting with your voice and your level. BACK, NEXT or STOP COACHING whenever you like.' },
+];
+// tap any plug-in picture to see it full screen; tap again (or pinch) to zoom into the knobs
+function setupLightbox() {
+  if (window.__iwLightbox) return;
+  window.__iwLightbox = true;
+  const css = document.createElement('style');
+  css.textContent = '.shot{cursor:zoom-in}' +
+    '.iwlb{position:fixed;inset:0;z-index:1000;background:rgba(5,4,16,.96);display:flex;flex-direction:column}' +
+    '.iwlb-bar{background:#05040f;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;color:#cfcaf2;font:500 14px Inter,sans-serif}' +
+    '.iwlb-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #3a2e78;background:#130e2c;color:#e9e6ff;font:600 16px Inter,sans-serif;cursor:pointer;padding:0 14px}' +
+    '.iwlb-view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom}' +
+    '.iwlb-view img{display:block;max-width:100%;max-height:100%;cursor:zoom-in;image-rendering:auto}' +
+    '.iwlb-view.z{display:block}.iwlb-view.z img{max-width:none;max-height:none;width:260%;cursor:zoom-out}' +
+    '@media (min-width:1200px){.iwlb-view.z img{width:200%}}' +
+    '.iwlb-hint{text-align:center;color:#8d86b8;font:500 13px Inter,sans-serif;padding:8px 12px 14px}';
+  document.head.appendChild(css);
+  let box = null, lastFocus = null;
+  const close = () => { if (!box) return; box.remove(); box = null; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
+  const open = (src, alt) => {
+    lastFocus = document.activeElement;
+    box = document.createElement('div');
+    box.className = 'iwlb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', alt || 'Plug-in picture');
+    box.innerHTML = '<div class="iwlb-bar"><span class="iwlb-cap"></span><span style="display:flex;gap:8px"><button type="button" class="iwlb-zoom">Zoom +</button><button type="button" class="iwlb-x" aria-label="Close">✕</button></span></div>' +
+      '<div class="iwlb-view"><img alt=""></div><div class="iwlb-hint">Tap the picture to zoom in, drag to look around. Tap ✕ or press Esc to close.</div>';
+    box.querySelector('.iwlb-cap').textContent = alt || '';
+    const view = box.querySelector('.iwlb-view'), img = view.querySelector('img'), zb = box.querySelector('.iwlb-zoom');
+    // on the hosted site, a 2x version sits in img/hi/ for sharp zooming; fall back to the page picture
+    const hi = /\/img\/[^/]+$/.test(src) ? src.replace(/\/img\/([^/]+)$/, '/img/hi/$1') : src;
+    img.onerror = () => { if (img.src !== src) img.src = src; };
+    img.src = hi; img.alt = alt || '';
+    const zoom = (on, ex, ey) => {
+      const r = img.getBoundingClientRect();
+      const fx = ex == null ? 0.5 : (ex - r.left) / r.width, fy = ey == null ? 0.5 : (ey - r.top) / r.height;
+      view.classList.toggle('z', on); zb.textContent = on ? 'Zoom −' : 'Zoom +';
+      if (on) requestAnimationFrame(() => { view.scrollLeft = img.offsetWidth * fx - view.clientWidth / 2; view.scrollTop = img.offsetHeight * fy - view.clientHeight / 2; });
+    };
+    let drag = null, moved = false;
+    img.addEventListener('pointerdown', (e) => { if (view.classList.contains('z') && e.pointerType === 'mouse') { drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = false; e.preventDefault(); } });
+    window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; });
+    window.addEventListener('pointerup', () => { drag = null; });
+    img.addEventListener('click', (e) => { if (moved) { moved = false; return; } zoom(!view.classList.contains('z'), e.clientX, e.clientY); });
+    zb.addEventListener('click', () => zoom(!view.classList.contains('z')));
+    box.querySelector('.iwlb-x').addEventListener('click', close);
+    view.addEventListener('click', (e) => { if (e.target === view) close(); });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    document.body.appendChild(box); document.body.style.overflow = 'hidden';
+    box.querySelector('.iwlb-x').focus();
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.classList.contains('shot')) { e.preventDefault(); open(t.currentSrc || t.src, t.alt); }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+const pct = (v, of) => (v / of * 100).toFixed(2) + '%';
+const BA = [
+  { key: 'pop', tag: 'POP', title: 'Pop vocal', preset: 'Harmony 3rds Stack + HQ EDM Leads', accent: '#ff3cac' },
+  { key: 'rap', tag: 'MELODIC TRAP', title: 'Melodic trap verse', preset: 'Atlanta Trap Hard Tune + HQ Melodic Trap', accent: '#2de2e6' },
+  { key: 'cinema', tag: 'CINEMATIC VOICE-OVER', title: 'Cinema narrator', preset: 'Epic Narrator Trailer', accent: '#7b5cff' },
+];
+// before/after engine: both versions start together on one clock, the switch only moves volume, so it flips in place
+function baEngine(onChange) {
+  const E = { ctx: null, bufs: {}, cur: null, modes: {}, t0: 0, off: 0, loading: null, err: null };
+  E.modeOf = (k) => E.modes[k] || 'vox';
+  const url = (k, v) => 'audio/' + k + '_' + v + '.mp3';
+  const ctx = () => E.ctx || (E.ctx = new (window.AudioContext || window.webkitAudioContext)());
+  const load = (k) => E.bufs[k] || (E.bufs[k] = Promise.all(['raw', 'vox'].map((v) =>
+    fetch(url(k, v)).then((r) => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
+      .then((b) => new Promise((res, rej) => ctx().decodeAudioData(b, res, rej))))));
+  const stopNodes = () => { if (E.nodes) { E.nodes.forEach((n) => { try { n.s.onended = null; n.s.stop(); } catch (e) {} }); E.nodes = null; } };
+  E.dur = (k) => (E.buf && E.buf.k === k ? E.buf.d : 0);
+  E.pos = () => (E.cur && E.nodes ? Math.min(E.buf.d, ctx().currentTime - E.t0) : E.off);
+  E.play = (k, from) => {
+    const c = ctx(); if (c.state === 'suspended') c.resume();
+    if (E.cur !== k) { stopNodes(); E.cur = k; E.off = 0; }
+    E.loading = k; E.err = null; onChange();
+    load(k).then(([raw, vox]) => {
+      if (E.cur !== k) return;
+      stopNodes(); E.loading = null;
+      E.buf = { k, d: Math.min(raw.duration, vox.duration) };
+      const at = from != null ? from : (E.off >= E.buf.d - 0.05 ? 0 : E.off);
+      const now = c.currentTime + 0.05;
+      E.nodes = [['raw', raw], ['vox', vox]].map(([v, b]) => {
+        const s = c.createBufferSource(), g = c.createGain();
+        s.buffer = b; g.gain.value = v === E.modeOf(k) ? 1 : 0; s.connect(g); g.connect(c.destination); s.start(now, at);
+        return { v, s, g };
+      });
+      E.t0 = now - at;
+      E.nodes[1].s.onended = () => { if (E.nodes && E.pos() >= E.buf.d - 0.1) { stopNodes(); E.off = E.buf.d; onChange(); } };
+      onChange();
+    }).catch(() => { E.loading = null; E.err = k; E.cur = null; onChange(); });
+  };
+  E.pause = () => { E.off = E.pos(); stopNodes(); onChange(); };
+  E.setMode = (k, m) => {
+    E.modes[k] = m;
+    if (E.nodes && E.cur === k) { const t = ctx().currentTime; E.nodes.forEach((n) => { n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(n.v === m ? 1 : 0, t + 0.04); }); }
+    onChange();
+  };
+  E.seek = (k, frac) => { if (E.cur === k && E.buf && E.buf.k === k) { const playing = !!E.nodes; E.off = frac * E.buf.d; if (playing) E.play(k, E.off); else onChange(); } else E.play(k, null); };
+  E.stop = () => { stopNodes(); if (E.ctx) E.ctx.close(); };
+  return E;
+}
+class Component extends DCLogic {
+  go(k) {
+    this.setState({ view: k });
+  }
+  componentDidMount() {
+    setupLightbox();
+    this._tick = setInterval(() => this.forceUpdate(), 1000);
+    // phone buy bar: show after the top of the page, hide while the pricing section is on screen
+    this._onScroll = () => {
+      const pr = document.getElementById('pricing');
+      let show = window.scrollY > 700;
+      if (pr) { const r = pr.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) show = false; }
+      const ft = document.querySelector('footer');
+      if (ft && ft.getBoundingClientRect().top < window.innerHeight + 40) show = false;
+      if (show !== !!(this.state && this.state.bar)) this.setState({ bar: show });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    clearInterval(this._tick); clearInterval(this._baTick);
+    if (this._ba) this._ba.stop();
+    window.removeEventListener('scroll', this._onScroll);
+    Object.values(this._logos || {}).forEach((x) => x && x.raf && cancelAnimationFrame(x.raf));
+  }
+  renderVals() {
+    this._logos = this._logos || {};
+    this._navRef = this._navRef || logoRef(this._logos, 'nav');
+    this._heroRef = this._heroRef || logoRef(this._logos, 'hero');
+    const k = (this.state && this.state.view) || 'tune';
+    const v = VIEWS[k];
+    const box = (key, x, y, w, h, label) => ({ label, l: pct(x, 1116), t: pct(y, 860), w: pct(w, 1116), h: pct(h, 860), pick: () => this.go(key) });
+    const hots = v.overlay
+      ? [box('tune', v.overlay[0], v.overlay[1], v.overlay[2], v.overlay[3], 'Close ' + v.label)]
+      : MAIN_HOTS.filter((m) => m[0] !== k).map((m) => box(m[0], m[1], m[2], m[3], m[4], 'Open ' + VIEWS[m[0]].label));
+    const chips = ORDER.map((c) => ({
+      label: VIEWS[c].label,
+      pick: () => this.go(c),
+      bg: c === k ? '#2de2e6' : '#130e2c',
+      fg: c === k ? '#0a081e' : '#e9e6ff',
+      border: c === k ? '#2de2e6' : '#3a2e78',
+    }));
+    const ai = (this.state && this.state.av) || 0;
+    const av = AVIEWS[ai];
+    const aChips = AVIEWS.map((x, i) => ({ label: x.label, pick: () => this.setState({ av: i }), bg: i === ai ? '#7b5cff' : '#130e2c', fg: i === ai ? '#0a081e' : '#e9e6ff', border: i === ai ? '#7b5cff' : '#3a2e78' }));
+    if (!this._ba) this._ba = baEngine(() => {
+      this.forceUpdate();
+      const on = !!(this._ba.nodes);
+      if (on && !this._baTick) this._baTick = setInterval(() => this.forceUpdate(), 200);
+      if (!on && this._baTick) { clearInterval(this._baTick); this._baTick = null; }
+    });
+    const E = this._ba;
+    const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const baDemos = BA.map((d) => {
+      const active = E.cur === d.key, playing = active && !!E.nodes, loading = E.loading === d.key;
+      const dur = E.dur(d.key), pos = active ? E.pos() : 0;
+      const raw = E.modeOf(d.key) === 'raw';
+      return { ...d,
+        border: active ? d.accent : '#2a2160',
+        playIcon: loading ? '…' : playing ? '❚❚' : '▶', playAria: (playing ? 'Pause ' : 'Play ') + d.title,
+        toggle: () => (playing ? E.pause() : E.play(d.key)),
+        pickRaw: () => E.setMode(d.key, 'raw'), pickVox: () => E.setMode(d.key, 'vox'),
+        rawPressed: raw ? 'true' : 'false', voxPressed: raw ? 'false' : 'true',
+        rawBg: raw ? '#e9e6ff' : 'transparent', rawFg: raw ? '#0a081e' : '#cfcaf2',
+        voxBg: raw ? 'transparent' : d.accent, voxFg: raw ? '#cfcaf2' : '#0a081e',
+        seek: (ev) => { const r = ev.currentTarget.getBoundingClientRect(); E.seek(d.key, Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width))); },
+        pct: dur ? Math.round(pos / dur * 1000) / 10 : 0,
+        status: E.err === d.key ? 'Could not load this demo. Please try again.' : loading ? 'Loading…' : active && dur ? (raw ? 'Raw' : 'IW VOX') + ' · ' + fmt(pos) + ' / ' + fmt(dur) : 'Tap play, then switch Raw / IW VOX',
+      };
+    });
+    const hk = (this.state && this.state.heroKey) || BA[0].key;
+    const hd = baDemos.find((d) => d.key === hk) || baDemos[0];
+    const hb = { ...hd, status: E.cur === hd.key ? hd.status : 'Press play, then flip between Raw vocal and With IW VOX',
+      chips: BA.map((d) => ({ label: d.tag === 'CINEMATIC VOICE-OVER' ? 'Voice-over' : d.tag.charAt(0) + d.tag.slice(1).toLowerCase(), accent: d.accent,
+        pressed: d.key === hd.key ? 'true' : 'false', bg: d.key === hd.key ? d.accent : 'transparent', fg: d.key === hd.key ? '#0a081e' : '#e9e6ff',
+        pick: () => { const was = !!E.nodes; this.setState({ heroKey: d.key }); if (was || E.cur) E.play(d.key, 0); } })) };
+    const mode = (() => { try { const q = new URLSearchParams(location.search).get('view'); if (q === 'launch') sessionStorage.setItem('iwvView', 'launch'); if (q === 'launch' || sessionStorage.getItem('iwvView') === 'launch') return 'launch'; } catch (e) {} return this.props.mode ?? 'auto'; })();
+    // auto: store mode is on from Nov 27 2026
+    const launch = mode === 'launch' || (mode === 'auto' && Date.now() >= Date.UTC(2026, 10, 27, 5, 0, 0));
+    const afterSale = Date.now() > Date.UTC(2027, 0, 1, 4, 59, 59);
+    const pVox = afterSale ? '$115.99' : '$75.99', pBundle = afterSale ? '$140.99' : '$85.99';
+    const navCta = 'Buy the bundle';
+    const bar = !!(this.state && this.state.bar);
+    const priceVals = {
+      pVox, pBundle, afterSale, saleOrPre: !afterSale,
+      priceEyebrow: afterSale ? 'PRICING' : 'LAUNCH SALE',
+      priceIntro: afterSale ? 'Get IW VOX, IW FLAT, or both together and save.' : 'Launch prices run through December 31, 2026 at 11:59 PM ET. For just $10 more than IW VOX alone, the bundle adds IW FLAT. From January 1: IW VOX $115.99, the bundle $140.99, and IW FLAT on its own $29.99.',
+      bundleBadge: afterSale ? 'BEST VALUE · save $4.99' : 'BEST VALUE · just $10 more',
+      barClass: bar ? 'on' : '', barHidden: bar ? 'false' : 'true', barTab: bar ? '0' : '-1',
+    };
+    // store open from Nov 27 2026 (sales start when Dodo approves; see checkout.json); sale ends Dec 31 2026 23:59 US Eastern
+    const target = launch ? Date.UTC(2027, 0, 1, 4, 59, 59) : Date.UTC(2026, 10, 27, 5, 0, 0);
+    let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const two = (n) => String(n).padStart(2, '0');
+    const cdParts = [
+      { v: String(Math.floor(left / 86400)), u: 'days' },
+      { v: two(Math.floor(left % 86400 / 3600)), u: 'hours' },
+      { v: two(Math.floor(left % 3600 / 60)), u: 'minutes' },
+      { v: two(left % 60), u: 'seconds' },
+    ];
+    const cdLabel = launch ? 'LAUNCH SALE ENDS DECEMBER 31' : 'LAUNCHING DECEMBER 3, 2026';
+    const menuOpen = !!(this.state && this.state.menu);
+    this._tm = this._tm || (() => this.setState({ menu: !(this.state && this.state.menu) }));
+    this._cm = this._cm || (() => this.setState({ menu: false }));
+    const menuVals = { menuOpen, menuExpanded: menuOpen ? 'true' : 'false', burgerIcon: menuOpen ? '✕' : '☰', burgerLabel: menuOpen ? 'Close menu' : 'Open menu', toggleMenu: this._tm, closeMenu: this._cm };
+    const strip = launch
+      ? { stripText: 'IW VOX + IW FLAT for ' + pBundle + (afterSale ? '' : ' during the launch sale') + '. IW VOX alone ' + pVox + '.', stripCta: 'See prices', stripHref: '#pricing', barText: 'IW VOX + IW FLAT · ' + pBundle, barCta: 'Buy now' }
+      : { stripText: 'Launching December 3: get the bundle for $85.99 through December 31.', stripCta: 'See pricing', stripHref: '#pricing', barText: 'Launching Dec 3 · bundle $85.99', barCta: 'See pricing' };
+    return { ...menuVals, ...priceVals, ...strip, ctaPrice: ' · ' + pBundle, navCta, isLaunch: launch, isPre: !launch, heroBadge: launch ? (afterSale ? 'Available now · Windows & macOS' : 'Launch sale on now · ends Dec 31 · Windows & macOS') : 'Launching December 3, 2026 · Windows & macOS', baDemos, hb, cdParts, cdLabel, navLogo: this._navRef, heroLogo: this._heroRef, aChips, aImg: av.img, aAlt: av.alt, aText: av.text, demoImg: v.img, demoAlt: 'IW VOX ' + v.label + ' screen', demoTitle: v.title, demoText: v.text, hots, chips };
+  }
+}
+
+return Component;
+}, {"mode": "auto"});
+DCLite.mount(document.getElementById('dc-root'), "Main", {});
+</script>
+<style>.co-only{display:none}html.co-closed .co-only{display:block}
+#co-modal{position:fixed;inset:0;z-index:9999;background:rgba(5,3,18,.78);display:flex;align-items:center;justify-content:center;padding:20px}
+#co-modal>div{max-width:440px;background:#130e2c;border:1px solid #3a2e78;border-radius:20px;padding:26px 24px;text-align:center;color:#e9e6ff;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+#co-modal h3{margin:0;font-family:Unbounded,sans-serif;font-size:20px}#co-modal p{margin:12px 0 0;color:#cfcaf2;line-height:1.55}
+#co-modal button{font-family:inherit;margin-top:18px;border:0;border-radius:999px;padding:14px 22px;font-weight:600;font-size:16px;cursor:pointer}</style>
+<script>
+/* Checkout gate: until Dodo approves the account, Buy shows a short note and the email signup instead of Dodo's
+   "link isn't available" page. Open it by deploying checkout.json with {"open": true}. If the file can't be read, Buy works normally. */
+(function(){
+  var closed=false, root=document.documentElement;
+  try{ if(new URLSearchParams(location.search).get('view')==='launch') return; }catch(e){}
+  fetch('/checkout.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{open:true};}).then(function(j){
+    closed = !(j && j.open); if(closed) root.classList.add('co-closed');
+  }).catch(function(){});
+  function modal(){
+    if(document.getElementById('co-modal')) return;
+    var m=document.createElement('div'); m.id='co-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','co-h');
+    m.innerHTML='<div><h3 id="co-h">Checkout is opening very soon</h3><p>We\u2019re switching on secure checkout right now. Leave your email and we\u2019ll send you the link the moment it\u2019s live, at the launch price.</p>'+
+      '<button type="button" id="co-go" style="background:#ff3cac;color:#0a081e">Email me when it opens</button><br><button type="button" id="co-x" style="background:transparent;color:#cfcaf2;margin-top:8px">Close</button></div>';
+    document.body.appendChild(m);
+    var close=function(){m.remove();};
+    m.addEventListener('click',function(e){ if(e.target===m) close(); });
+    document.getElementById('co-x').onclick=close;
+    document.getElementById('co-go').onclick=function(){ close(); var n=document.getElementById('notify'); if(n){ n.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ var inp=n.querySelector('input[type=email],input'); if(inp) inp.focus({preventScroll:true}); },600);} };
+    document.addEventListener('keydown',function k(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',k);} });
+    document.getElementById('co-go').focus();
+  }
+  document.addEventListener('click',function(e){
+    if(!closed) return;
+    var a=e.target.closest && e.target.closest('a[href*="checkout.dodopayments.com"]');
+    if(!a) return; e.preventDefault(); e.stopPropagation(); modal();
+  },true);
+})();
+</script>
+</body>
+</html>
